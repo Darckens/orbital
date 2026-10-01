@@ -106,6 +106,17 @@ class LogLevel(str, Enum):
     WARN = "WARN"
     CRITICAL = "CRITICAL"
 
+    @property
+    def tone(self) -> str:
+        return log_tones[self]
+
+
+log_tones = {
+    LogLevel.INFO: "info",
+    LogLevel.WARN: "warn",
+    LogLevel.CRITICAL: "danger",
+}
+
 
 class Role(str, Enum):
     VIEWER = "VIEWER"

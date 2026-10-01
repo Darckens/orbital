@@ -1,4 +1,5 @@
 fastapi
 uvicorn[standard]
 sqlmodel
+jinja2
 bcrypt

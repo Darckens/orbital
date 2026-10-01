@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord - Orbital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="conteneur">
+        <aside class="colonne-gauche">
+            <div class="top">
+                <div class="titre">
+                    <h1>ORBITAL</h1>
+                    <p>Centre de controle de missions</p>
+                </div>
+                <hr>
+                <div class="sommaire">
+                    <ul>
+                        <li><a class="actif" href="#">Tableau de bord</a></li>
+                        <li><a href="#">Missions</a></li>
+                        <li><a href="#">Agences</a></li>
+                        <li><a href="#">Architecture</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bot">
+                <hr>
+                <dl>
+                    <dt>Indicatif</dt>
+                    <dd>{{ call_sign }}</dd>
+                    <dt>Missions</dt>
+                    <dd>{{ total_missions }}</dd>
+                    <dt>En vol</dt>
+                    <dd>{{ in_flight }}</dd>
+                </dl>
+                <a href="#">Connexion</a>
+            </div>
+        </aside>
+
+        <main class="colonne-droite">
+            <header class="entete">
+                <div>
+                    <h2>Tableau de bord</h2>
+                    <p>{{ motto }}</p>
+                </div>
+                <a class="bouton" href="#">Nouvelle mission</a>
+            </header>
+
+            <div class="deux-colonnes">
+                <div class="prochain-tir">
+                    <p class="etiquette">Prochain tir</p>
+                    {% if next_launch %}
+                    <div>
+                        <p class="compte-a-rebours">{{ next_launch.days_to_launch | countdown }}<span class="unite">jours</span></p>
+                        <p class="nom-mission"><a href="#">{{ next_launch.name }}</a></p>
+                        <p class="details">
+                            {{ next_launch.code }} &middot;
+                            {{ next_launch.agency.code }} &middot;
+                            {{ next_launch.destination.label }} &middot;
+                            {{ next_launch.launch_date | long_date }}
+                        </p>
+                    </div>
+                    {% else %}
+                    <p class="vide-tir">Aucun tir planifie. Ouvrez un dossier de mission pour en programmer un.</p>
+                    {% endif %}
+                </div>
+
+                <div class="bloc">
+                    <div class="tete-bloc">
+                        <h3>Repartition par statut</h3>
+                        <a href="#">Missions</a>
+                    </div>
+                    <div class="corps-bloc">
+                        <div class="repartition">
+                            {% for ligne in breakdown %}
+                            <div class="ligne">
+                                <span class="nom">{{ ligne.status.label }}</span>
+                                <span class="barre">
+                                    <span class="remplissage remplissage-{{ ligne.status.tone }}" style="width: {{ ligne.share }}%"></span>
+                                </span>
+                                <span class="valeur">{{ ligne.count }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <dl class="indicateurs">
+                <div>
+                    <dt>Missions au catalogue</dt>
+                    <dd>{{ total_missions }}</dd>
+                </div>
+                <div>
+                    <dt>Missions actives</dt>
+                    <dd>{{ active_missions }}</dd>
+                </div>
+                <div>
+                    <dt>Taux de reussite</dt>
+                    <dd>{{ success_rate }}<small>%</small></dd>
+                </div>
+                <div>
+                    <dt>Budget cumule</dt>
+                    <dd>{{ total_budget | money(0) }}<small>M&euro;</small></dd>
+                </div>
+            </dl>
+
+            <div class="deux-moities">
+                <div class="bloc">
+                    <div class="tete-bloc">
+                        <h3>Prochains tirs</h3>
+                        <span class="discret">{{ imminent }} dans les 30 jours</span>
+                    </div>
+                    {% if upcoming %}
+                    <div class="cadre-tableau">
+                        <table class="tableau">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Mission</th>
+                                    <th>Date de tir</th>
+                                    <th class="nombre">T-</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for mission in upcoming %}
+                                <tr>
+                                    <td><span class="code">{{ mission.code }}</span></td>
+                                    <td><a href="#">{{ mission.name }}</a></td>
+                                    <td>{{ mission.launch_date | short_date }}</td>
+                                    <td class="nombre">{{ mission.days_to_launch }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="vide">
+                        <p>Rien de planifie pour le moment.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="bloc">
+                    <div class="tete-bloc">
+                        <h3>Telemetrie recente</h3>
+                        <span class="discret">Flux simule</span>
+                    </div>
+                    <div class="corps-bloc">
+                        {% if telemetry %}
+                        <ul class="journal">
+                            {% for entry in telemetry %}
+                            <li class="niveau-{{ entry.level.tone }}">
+                                <time>{{ entry.recorded_at | stamp }}</time>
+                                <span class="message">
+                                    <strong>{{ entry.mission.code }}</strong>
+                                    <span>{{ entry.message }}</span>
+                                </span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <div class="vide">
+                            <p>Aucune ligne de journal.</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="bloc">
+                <div class="tete-bloc">
+                    <h3>Agences partenaires</h3>
+                    <a href="#">Detail</a>
+                </div>
+                <div class="cadre-tableau">
+                    <table class="tableau">
+                        <thead>
+                            <tr>
+                                <th>Agence</th>
+                                <th>Pays</th>
+                                <th class="nombre">Missions</th>
+                                <th class="nombre">Budget (M&euro;)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for agency in agency_stats %}
+                            <tr>
+                                <td>
+                                    <span class="code">{{ agency.code }}</span>
+                                    <span>{{ agency.name }}</span>
+                                </td>
+                                <td class="discret">{{ agency.country }}</td>
+                                <td class="nombre">{{ agency.mission_count }}</td>
+                                <td class="nombre">{{ agency.total_budget | money }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <footer class="pied">
+                <span>Orbital &middot; FastAPI &middot; Python 3 &middot; Jinja2 &middot; SQLite</span>
+                <span>{{ today | short_date }}</span>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
