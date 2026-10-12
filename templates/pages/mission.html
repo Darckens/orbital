@@ -1,0 +1,155 @@
+{% extends "pages/base.html" %}
+
+{% block content %}
+<header class="entete">
+    <div>
+        <h2>{{ mission.name }}</h2>
+        <p>
+            <span class="code">{{ mission.code }}</span>
+            <span>{{ mission.agency.name }}</span>
+        </p>
+    </div>
+    <div class="actions-entete">
+        <a class="bouton bouton-clair" href="/missions">{{ t('action.back') }}</a>
+        {% if can_write %}
+        <a class="bouton" href="/missions/{{ mission.id }}/editer">{{ t('action.edit') }}</a>
+        {% endif %}
+    </div>
+</header>
+
+<div class="deux-colonnes">
+    <div class="bloc">
+        <div class="tete-bloc">
+            <h3>{{ t('mission.sheet') }}</h3>
+            <span class="pastille pastille-{{ mission.status.tone }}">{{ label(mission.status) }}</span>
+        </div>
+        <div class="corps-bloc">
+            <dl class="fiche">
+                <div>
+                    <dt>{{ t('mission.launchDate') }}</dt>
+                    <dd class="grand">{{ mission.launch_date | long_date }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.countdown') }}</dt>
+                    <dd class="grand">{{ mission.days_to_launch | countdown }} {{ t('unit.d') }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.destination') }}</dt>
+                    <dd>{{ label(mission.destination) }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.crew') }}</dt>
+                    <dd>{{ t('mission.crewCount', n=mission.crew_size) if mission.is_crewed else t('mission.uncrewed') }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.budget') }}</dt>
+                    <dd>{{ mission.budget_millions | money }} M&euro;</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.progress') }}</dt>
+                    <dd>
+                        <span class="avancement avancement-fiche">
+                            <span style="width: {{ mission.progress_percent }}%"></span>
+                        </span>
+                    </dd>
+                </div>
+            </dl>
+
+            <p class="texte texte-mission">{{ mission.description or '' }}</p>
+        </div>
+    </div>
+
+    <div class="bloc">
+        <div class="tete-bloc">
+            <h3>{{ t('mission.control') }}</h3>
+        </div>
+        <div class="corps-bloc">
+            {% if can_write %}
+            <div>
+                {% if next_statuses %}
+                <p class="aide">{{ t('mission.transitions', status=label(mission.status)) }}</p>
+                <div class="rangee-actions">
+                    {% for target in next_statuses %}
+                    <form method="post" action="/missions/{{ mission.id }}/statut"
+                          data-confirmation="{{ t('mission.confirmStatus', code=mission.code, status=label(target)) }}">
+                        <input type="hidden" name="target" value="{{ target.value }}">
+                        <button type="submit" class="bouton bouton-petit{% if target.value == 'ABORTED' %} bouton-clair{% endif %}">{{ label(target) }}</button>
+                    </form>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="aide">{{ t('mission.closed') }}</p>
+                {% endif %}
+
+                {% if is_admin %}
+                <div class="zone-suppression">
+                    <form method="post" action="/missions/{{ mission.id }}/supprimer"
+                          data-confirmation="{{ t('mission.confirmDelete', code=mission.code) }}">
+                        <button type="submit" class="bouton bouton-clair bouton-petit">{{ t('action.delete') }}</button>
+                    </form>
+                    <p class="aide aide-suppression">{{ t('mission.adminOnly') }}</p>
+                </div>
+                {% endif %}
+            </div>
+            {% else %}
+            <div>
+                <p class="aide">{{ t('mission.signInHint') }}</p>
+                <a class="bouton bouton-clair bouton-petit" href="/login">{{ t('nav.login') }}</a>
+            </div>
+            {% endif %}
+
+            <dl class="fiche fiche-audit">
+                <div>
+                    <dt>{{ t('mission.created') }}</dt>
+                    <dd>{{ t('mission.by', when=(mission.created_at | stamp), who=mission.created_by) }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.modified') }}</dt>
+                    <dd>{{ t('mission.by', when=(mission.updated_at | stamp), who=mission.updated_by) }}</dd>
+                </div>
+                <div>
+                    <dt>{{ t('mission.revision') }}</dt>
+                    <dd>{{ mission.version }}</dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</div>
+
+<div class="bloc bloc-seul">
+    <div class="tete-bloc">
+        <h3>{{ t('mission.logbook') }}</h3>
+        <span class="discret">{{ t('mission.entries', n=(logs | length)) }}</span>
+    </div>
+    <div class="corps-bloc">
+        {% if logs %}
+        <ul class="journal journal-niveaux">
+            {% for entry in logs %}
+            <li class="niveau-{{ entry.level.tone }}">
+                <time>{{ entry.recorded_at | stamp }}</time>
+                <span class="niveau">{{ entry.level.value }}</span>
+                <span class="message">{{ entry.message }}{% if entry.author %} <span class="auteur">{{ entry.author }}</span>{% endif %}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="vide">
+            <p>{{ t('mission.emptyLog') }}</p>
+        </div>
+        {% endif %}
+
+        {% if can_write %}
+        <form class="ajout-journal" method="post" action="/missions/{{ mission.id }}/journal">
+            <select name="level" aria-label="{{ t('log.level') }}">
+                {% for level in all_levels %}
+                <option value="{{ level.value }}">{{ level.value }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="message" required maxlength="500"
+                   aria-label="{{ t('log.message') }}" placeholder="{{ t('log.placeholder') }}">
+            <button type="submit" class="bouton bouton-petit">{{ t('log.add') }}</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

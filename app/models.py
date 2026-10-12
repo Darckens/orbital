@@ -7,6 +7,9 @@ from typing import Optional
 
 from sqlmodel import Field, Relationship, SQLModel
 
+# Plus grand entier que SQLite sait stocker : au-delà, aucun identifiant ne peut exister.
+max_id = 2**63 - 1
+
 
 class MissionStatus(str, Enum):
     DRAFT = "DRAFT"
@@ -73,14 +76,6 @@ class Destination(str, Enum):
     JUPITER = "JUPITER"
     DEEP_SPACE = "DEEP_SPACE"
 
-    @property
-    def label(self) -> str:
-        return destination_labels[self]
-
-    @property
-    def average_distance_km(self) -> float:
-        return destination_distances[self]
-
 
 destination_labels = {
     Destination.LOW_EARTH_ORBIT: "Orbite basse",
@@ -89,15 +84,6 @@ destination_labels = {
     Destination.VENUS: "Vénus",
     Destination.JUPITER: "Jupiter",
     Destination.DEEP_SPACE: "Espace lointain",
-}
-
-destination_distances = {
-    Destination.LOW_EARTH_ORBIT: 0.4,
-    Destination.MOON: 384_400,
-    Destination.MARS: 225_000_000,
-    Destination.VENUS: 41_000_000,
-    Destination.JUPITER: 628_000_000,
-    Destination.DEEP_SPACE: 1_400_000_000,
 }
 
 
@@ -183,6 +169,7 @@ class LaunchLog(SQLModel, table=True):
     level: LogLevel = Field(default=LogLevel.INFO)
     message: str = Field(max_length=500)
     recorded_at: datetime = Field(default_factory=datetime.utcnow)
+    author: Optional[str] = Field(default=None, max_length=80)
 
     mission: Optional[Mission] = Relationship(back_populates="logs")
 
@@ -195,17 +182,4 @@ class Account(SQLModel, table=True):
     password_hash: str = Field(max_length=100)
     display_name: str = Field(max_length=80)
     enabled: bool = Field(default=True)
-
-    roles: list["AccountRole"] = Relationship(
-        back_populates="account",
-        sa_relationship_kwargs={"cascade": "all, delete-orphan"},
-    )
-
-
-class AccountRole(SQLModel, table=True):
-    __tablename__ = "account_role"
-
-    account_id: Optional[int] = Field(default=None, foreign_key="account.id", primary_key=True)
-    role: Role = Field(primary_key=True)
-
-    account: Optional[Account] = Relationship(back_populates="roles")
+    role: Role = Field(default=Role.VIEWER)

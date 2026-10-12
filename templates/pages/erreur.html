@@ -1,0 +1,46 @@
+{% extends "pages/base.html" %}
+
+{% block content %}
+{% if kind == '404' %}
+<div class="perdu">
+    <div>
+        <p class="etiquette">{{ t('error.lostLabel') }}</p>
+        <p class="perdu-code">404</p>
+        <h2>ERROR 404 - PAGE NOT FOUND</h2>
+        <p class="perdu-texte">{{ t('error.lostText') }}</p>
+        {% if reason %}
+        <p class="perdu-detail">{{ reason }}</p>
+        {% endif %}
+        <div class="perdu-actions">
+            <a class="bouton bouton-rouge" href="/">{{ t('login.back') }}</a>
+            <a href="/missions">{{ t('error.seeMissions') }}</a>
+        </div>
+    </div>
+
+    <div class="perdu-image" role="img" aria-label="{{ t('error.lostImage') }}">{% include "img/astronaute.svg" %}</div>
+</div>
+
+{% elif kind == 'denied' %}
+<header class="entete">
+    <div>
+        <h2>{{ t('error.deniedTitle') }}</h2>
+        <p>{{ t('error.deniedText') }}</p>
+    </div>
+    <div class="actions-entete">
+        <a class="bouton bouton-clair" href="/missions">{{ t('error.backToMissions') }}</a>
+        <a class="bouton" href="/login">{{ t('error.switchAccount') }}</a>
+    </div>
+</header>
+
+{% else %}
+<header class="entete">
+    <div>
+        <h2>{{ t('error.serverHeading') }}</h2>
+        <p>{{ t('error.serverText') }}</p>
+    </div>
+    <div class="actions-entete">
+        <a class="bouton" href="/">{{ t('nav.dashboard') }}</a>
+    </div>
+</header>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "pages/base.html" %}
+
+{% macro erreurs(champ) %}{% for message in errors[champ] %}{{ message }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endmacro %}
+
+{% set creation = form.id is none %}
+{% set retour = '/missions' if creation else '/missions/' ~ form.id %}
+
+{% block content %}
+<header class="entete">
+    <div>
+        <h2>{{ t('action.new') if creation else t('form.editTitle') }}</h2>
+    </div>
+    <div class="actions-entete">
+        <a class="bouton bouton-clair" href="{{ retour }}">{{ t('action.cancel') }}</a>
+    </div>
+</header>
+
+<div class="bloc bloc-seul">
+    <div class="corps-bloc">
+        <form method="post" action="{{ '/missions/nouvelle' if creation else '/missions/' ~ form.id ~ '/editer' }}">
+
+            {% if errors %}
+            <div class="avis avis-erreur avis-formulaire">{{ t('form.errors') }}</div>
+            {% endif %}
+
+            <div class="grille-formulaire">
+
+                <div class="champ{% if errors.code %} champ-invalide{% endif %}">
+                    <label for="code">{{ t('mission.code') }}</label>
+                    <input type="text" id="code" name="code" value="{{ form.code }}" placeholder="ARIANE-42" maxlength="20">
+                    {% if errors.code %}
+                    <span class="texte-erreur">{{ erreurs('code') }}</span>
+                    {% else %}
+                    <span class="aide">{{ t('form.codeHint') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.name %} champ-invalide{% endif %}">
+                    <label for="name">{{ t('mission.name') }}</label>
+                    <input type="text" id="name" name="name" value="{{ form.name }}" maxlength="140"
+                           placeholder="{{ t('form.namePlaceholder') }}">
+                    {% if errors.name %}
+                    <span class="texte-erreur">{{ erreurs('name') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.agency_id %} champ-invalide{% endif %}">
+                    <label for="agency_id">{{ t('mission.agency') }}</label>
+                    <select id="agency_id" name="agency_id">
+                        <option value="">{{ t('form.chooseAgency') }}</option>
+                        {% for a in all_agencies %}
+                        <option value="{{ a.id }}"{% if form.agency_id == a.id | string %} selected{% endif %}>{{ a.code }} - {{ a.name }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if errors.agency_id %}
+                    <span class="texte-erreur">{{ erreurs('agency_id') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.destination %} champ-invalide{% endif %}">
+                    <label for="destination">{{ t('mission.destination') }}</label>
+                    <select id="destination" name="destination">
+                        <option value="">{{ t('form.chooseDestination') }}</option>
+                        {% for d in all_destinations %}
+                        <option value="{{ d.value }}"{% if form.destination == d.value %} selected{% endif %}>{{ label(d) }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if errors.destination %}
+                    <span class="texte-erreur">{{ erreurs('destination') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.status %} champ-invalide{% endif %}">
+                    <label for="status">{{ t('mission.status') }}</label>
+                    <select id="status" name="status">
+                        {% for s in all_statuses %}
+                        <option value="{{ s.value }}"{% if form.status == s.value %} selected{% endif %}>{{ label(s) }}</option>
+                        {% endfor %}
+                    </select>
+                    {% if errors.status %}
+                    <span class="texte-erreur">{{ erreurs('status') }}</span>
+                    {% else %}
+                    <span class="aide">{{ t('form.statusHint') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.launch_date %} champ-invalide{% endif %}">
+                    <label for="launch_date">{{ t('mission.launchDate') }}</label>
+                    <input type="date" id="launch_date" name="launch_date" value="{{ form.launch_date }}">
+                    {% if errors.launch_date %}
+                    <span class="texte-erreur">{{ erreurs('launch_date') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.crew_size %} champ-invalide{% endif %}">
+                    <label for="crew_size">{{ t('mission.crew') }}</label>
+                    <input type="number" id="crew_size" name="crew_size" min="0" max="12" value="{{ form.crew_size }}">
+                    {% if errors.crew_size %}
+                    <span class="texte-erreur">{{ erreurs('crew_size') }}</span>
+                    {% else %}
+                    <span class="aide">{{ t('form.crewHint') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ{% if errors.budget_millions %} champ-invalide{% endif %}">
+                    <label for="budget_millions">{{ t('form.budget') }}</label>
+                    <input type="number" step="0.01" min="0" id="budget_millions" name="budget_millions"
+                           value="{{ form.budget_millions }}">
+                    {% if errors.budget_millions %}
+                    <span class="texte-erreur">{{ erreurs('budget_millions') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="champ sur-deux{% if errors.description %} champ-invalide{% endif %}">
+                    <label for="description">{{ t('mission.description') }}</label>
+                    <textarea id="description" name="description" maxlength="2000"
+                              placeholder="{{ t('form.descriptionPlaceholder') }}">{{ form.description }}</textarea>
+                    {% if errors.description %}
+                    <span class="texte-erreur">{{ erreurs('description') }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="actions-formulaire">
+                <button type="submit" class="bouton bouton-rouge">{{ t('action.save') }}</button>
+                <a class="bouton bouton-clair" href="{{ retour }}">{{ t('action.cancel') }}</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

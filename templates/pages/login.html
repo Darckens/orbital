@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ t('nav.login') }} - Orbital</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312233a'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='9' fill='none' stroke='%23ffffff' stroke-width='3.5' transform='rotate(-25 32 32)'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23c2402a'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans+Condensed:wght@600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js"></script>
+</head>
+<body>
+    <main class="connexion">
+        <div class="carte-connexion">
+            <h1 class="marque-connexion">ORBITAL</h1>
+            <p class="discret sous-titre-connexion">{{ t('app.tagline') }}</p>
+
+            {% if failed %}
+            <div class="avis avis-erreur">{{ t('login.error') }}</div>
+            {% endif %}
+            {% if logged_out %}
+            <div class="avis">{{ t('login.loggedOut') }}</div>
+            {% endif %}
+
+            <form method="post" action="/login" class="empile formulaire-connexion">
+                <div class="champ">
+                    <label for="username">{{ t('login.username') }}</label>
+                    <input type="text" id="username" name="username" autocomplete="username" autofocus required>
+                </div>
+                <div class="champ">
+                    <label for="password">{{ t('login.password') }}</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="bouton bouton-rouge bouton-large">{{ t('login.submit') }}</button>
+            </form>
+
+            <div class="comptes-demo">
+                <span>{{ t('login.hint') }}</span>
+                <table>
+                    <tr><td>admin / admin123</td><td>{{ t('Role.ADMIN') }}</td></tr>
+                    <tr><td>operateur / operateur123</td><td>{{ t('Role.OPERATOR') }}</td></tr>
+                    <tr><td>visiteur / visiteur123</td><td>{{ t('Role.VIEWER') }}</td></tr>
+                </table>
+            </div>
+
+            <p class="retour-connexion">
+                <a href="/">{{ t('login.back') }}</a>
+            </p>
+        </div>
+
+        {% include "pages/pied.html" %}
+    </main>
+</body>
+</html>
