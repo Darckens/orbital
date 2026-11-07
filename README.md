@@ -1,29 +1,36 @@
 # Orbital
 
-Projet du module BAWE11 (Bases du web), ENSIIE FISA, par Ibrahim BENKHERFELLAH.
+Project for the BAWE11 course (Bases du web), ENSIIE - 1A FISA, by Ibrahim BENKHERFELLAH.
 
-Orbital est un petit centre de contrôle de missions spatiales. On peut y suivre des missions (statut, date de tir, budget, journal de bord) et gérer les agences qui les lancent.
+Orbital is a small space mission control center. You can follow missions (status, launch date, budget, logbook) and manage the agencies that launch them.
 
-Technologies : Python avec FastAPI pour le serveur, Jinja2 pour les pages HTML, SQLite pour la base de données, CSS et JavaScript sans framework côté client.
+Technologies: Python with FastAPI for the server, Jinja2 for the HTML pages, SQLite for the database, CSS and JavaScript without any framework on the client side.
 
-## Lancer le site
+## Running the site
 
-Ces étapes partent d'une machine Linux sans Python. Il faut une connexion Internet pendant l'installation (pour `apt` et `pip`) et les droits `sudo` pour installer Python. Mesuré sur Debian 13 : Python prend environ 26 Mo, le projet et ses bibliothèques environ 85 Mo. Si `apt update` n'avait jamais été lancé sur la machine, il ajoute environ 95 Mo de listes de paquets. Au total, il faut donc compter un peu plus de 200 Mo au maximum.
+These steps start from a Linux machine without Python. You need an Internet connection during the installation (for `apt` and `pip`) and `sudo` rights to install Python. Measured on Debian 13 (Python 3.13), starting from a machine without Python:
 
-### 1. Extraire l'archive
+- Python: about 38 MB.
+- The project and its libraries (the `.venv` folder): about 84 MB.
+- The package lists downloaded by `apt update`: about 94 MB. They stay on the disk, but they are already there if `apt update` had been run before.
+- During the installation, apt also uses about 100 MB of temporary files, deleted by `apt clean`.
+
+So once installed, the site takes about 215 MB, and the installation never needs more than about 235 MB of free space.
+
+### 1. Extract the archive
 
 ```bash
 tar -xzf benkherfellah_ibrahim_fastapi.tar.gz
 cd benkherfellah_ibrahim_fastapi
 ```
 
-Toutes les commandes suivantes se lancent dans ce dossier.
+All the following commands are run in this folder.
 
-### 2. Installer Python
+### 2. Install Python
 
-Il faut Python 3.10 ou plus récent. La commande `python3 --version` affiche la version déjà installée, s'il y en a une.
+Python 3.10 or newer is required. The command `python3 --version` shows the version already installed, if there is one.
 
-Sur Debian ou Ubuntu :
+On Debian or Ubuntu:
 
 ```bash
 sudo apt update
@@ -31,13 +38,13 @@ sudo apt install --no-install-recommends python3 python3-venv
 sudo apt clean
 ```
 
-`--no-install-recommends` n'installe que le strict nécessaire, et `apt clean` supprime les paquets téléchargés une fois l'installation finie.
+`--no-install-recommends` installs only what is strictly needed, and `apt clean` deletes the downloaded packages and apt's temporary files once the installation is done.
 
-Sur Fedora : `sudo dnf install python3` (le module `venv` est déjà inclus).
+On Fedora: `sudo dnf install python3` (the `venv` module is already included).
 
-Il n'y a pas de serveur de base de données à installer : SQLite est fourni avec Python.
+There is no database server to install: SQLite comes with Python.
 
-### 3. Installer les bibliothèques
+### 3. Install the libraries
 
 ```bash
 python3 -m venv .venv
@@ -45,80 +52,80 @@ source .venv/bin/activate
 pip install --no-cache-dir -r requirements.txt
 ```
 
-`--no-cache-dir` évite que pip garde une copie des fichiers téléchargés. Les bibliothèques sont installées dans le dossier `.venv` du projet, rien n'est installé ailleurs.
+`--no-cache-dir` stops pip from keeping a copy of the downloaded files. The libraries are installed in the project's `.venv` folder, nothing is installed anywhere else.
 
-### 4. Démarrer le serveur
+### 4. Start the server
 
 ```bash
 uvicorn app.main:app
 ```
 
-Puis ouvrir http://127.0.0.1:8000 dans Firefox : le tableau de bord s'affiche.
+Then open http://127.0.0.1:8000 in Firefox: the dashboard is displayed.
 
-Les fois suivantes, il suffit de revenir dans le dossier et de lancer `source .venv/bin/activate` puis `uvicorn app.main:app`.
+The next times, just go back to the folder and run `source .venv/bin/activate` then `uvicorn app.main:app`.
 
-Au premier démarrage, la base `data/orbital.db` est créée et remplie toute seule avec des données de démonstration (5 agences, 7 missions, 3 comptes). Il n'y a aucun script SQL à lancer.
+On the first start, the database `data/orbital.db` is created and filled automatically with demo data (5 agencies, 7 missions, 3 accounts). There is no SQL script to run.
 
-- Arrêter le serveur : Ctrl+C.
-- Si le port 8000 est déjà pris : `uvicorn app.main:app --port 8001`.
-- Repartir des données de démonstration : supprimer `data/orbital.db` et relancer.
-- Tout désinstaller : supprimer le dossier du projet (le `.venv` est dedans).
-- Tester sur un téléphone (même réseau Wi-Fi que l'ordinateur) : lancer `uvicorn app.main:app --host 0.0.0.0`, puis ouvrir `http://ADRESSE_IP_DE_L_ORDINATEUR:8000` dans Firefox sur le téléphone. La commande `hostname -I` affiche l'adresse IP de l'ordinateur (la première de la liste).
+- Stop the server: Ctrl+C.
+- If port 8000 is already in use: `uvicorn app.main:app --port 8001`.
+- Go back to the demo data: delete `data/orbital.db` and start again.
+- Uninstall everything: delete the project folder (the `.venv` is inside it).
+- Test on a phone (same Wi-Fi network as the computer): run `uvicorn app.main:app --host 0.0.0.0`, then open `http://COMPUTER_IP_ADDRESS:8000` in Firefox on the phone. The command `hostname -I` shows the computer's IP address (the first one in the list).
 
-## Utiliser le site
+## Using the site
 
-Tout le monde peut consulter le site sans se connecter. Pour modifier des données, il faut un compte :
+Anyone can browse the site without signing in. To change data, you need an account:
 
-| Identifiant | Mot de passe | Rôle | Ce qu'il peut faire |
+| Username | Password | Role | What it can do |
 |---|---|---|---|
-| `visiteur` | `visiteur123` | Observateur | Consulter seulement |
-| `operateur` | `operateur123` | Opérateur | Créer et modifier les missions et les agences, changer un statut, écrire dans le journal de bord |
-| `admin` | `admin123` | Administrateur | Tout ce que fait l'opérateur, plus supprimer une mission ou une agence |
+| `visiteur` | `visiteur123` | Viewer | Browse only |
+| `operateur` | `operateur123` | Operator | Create and edit missions and agencies, change a status, write in the logbook |
+| `admin` | `admin123` | Administrator | Everything the operator does, plus delete a mission or an agency |
 
-Les pages :
+The pages:
 
-- **Tableau de bord** (`/`) : prochain tir, répartition des missions par statut, télémétrie récente, agences.
-- **Missions** (`/missions`) : liste avec recherche, filtres, tri et pagination. Chaque mission a sa fiche avec son journal de bord.
-- **Agences** (`/agences`) : liste des agences, avec leur nombre de missions et leur budget.
-- **Connexion** (`/login`).
+- **Dashboard** (`/`): next launch, missions by status, recent telemetry, agencies.
+- **Missions** (`/missions`): list with search, filters, sorting and pagination. Each mission has its own page with its logbook.
+- **Agencies** (`/agences`): list of the agencies, with their number of missions and their budget.
+- **Sign in** (`/login`).
 
-En bas de chaque page :
+At the bottom of every page:
 
-- **FR / EN** change la langue du site.
-- **Bureau / Mobile** change l'affichage. Sans choix, le site prend le mode mobile sur un écran de 860 pixels de large ou moins. En mode mobile, le menu s'ouvre avec le bouton à trois barres en haut à droite.
+- **FR / EN** changes the language of the site.
+- **Desktop / Mobile** changes the layout. Without a choice, the site uses the mobile mode on a screen 860 pixels wide or less. In mobile mode, the menu opens with the three-bar button at the top right.
 
-## Organisation des fichiers
+## File organization
 
-Au départ, le code était découpé en fichiers plus petits : un fichier par groupe de routes, un pour les schémas de l'API, un pour les mots de passe, un pour les données de démonstration. Le sujet limite la partie serveur à 10 fichiers et la partie client à 15, donc j'ai regroupé ce qui allait ensemble pour rester dans ces limites. C'est pour cela que certains fichiers sont assez longs (`mission_pages.py`, `web.py`, `style.css`). Chaque fichier garde un seul rôle, indiqué dans les tableaux ci-dessous.
+At first, the code was split into smaller files: one file per group of routes, one for the API schemas, one for the passwords, one for the demo data. The subject limits the server part to 10 files and the client part to 15, so I merged what belonged together to stay within these limits. That is why some files are quite long (`mission_pages.py`, `web.py`, `style.css`). Each file still has a single role, given in the tables below.
 
-Partie serveur (9 fichiers) :
+Server part (9 files):
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `app/main.py` | Création de l'application, sessions, fichiers statiques |
-| `app/database.py` | Connexion à SQLite, mots de passe, données de démonstration |
-| `app/models.py` | Tables de la base et listes de valeurs (statuts, destinations...) |
-| `app/web.py` | Outils communs aux pages : traductions FR/EN, mise en forme, rôles |
-| `app/pages.py` | Tableau de bord, agences, connexion, pages d'erreur |
-| `app/mission_pages.py` | Pages des missions |
-| `app/api.py` | API JSON (documentation automatique sur `/docs`) |
-| `app/__init__.py` | Fichier vide, nécessaire à Python |
-| `requirements.txt` | Bibliothèques à installer |
+| `app/main.py` | Creation of the application, sessions, static files |
+| `app/database.py` | Connection to SQLite, passwords, demo data |
+| `app/models.py` | Database tables and lists of values (statuses, destinations...) |
+| `app/web.py` | Tools shared by the pages: FR/EN translations, formatting, roles |
+| `app/pages.py` | Dashboard, agencies, sign in, error pages |
+| `app/mission_pages.py` | Mission pages |
+| `app/api.py` | JSON API (automatic documentation at `/docs`) |
+| `app/__init__.py` | Empty file, needed by Python |
+| `requirements.txt` | Libraries to install |
 
-Partie client (13 fichiers, dans `templates/`) :
+Client part (13 files, in `templates/`):
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `css/style.css` | Feuille de style, versions bureau et mobile |
-| `js/app.js` | Bouton Bureau/Mobile, menu tiroir, confirmations avant suppression |
-| `img/astronaute.svg` | Dessin de la page 404 |
-| `index.html` | Tableau de bord |
-| `pages/base.html` | Squelette commun : titre, menu, messages |
-| `pages/pied.html` | Pied de page : crédit, langue, mode d'affichage |
-| `pages/login.html` | Connexion |
-| `pages/missions.html` | Liste des missions |
-| `pages/mission.html` | Fiche d'une mission |
-| `pages/formulaire.html` | Création et modification d'une mission |
-| `pages/agences.html` | Liste des agences |
-| `pages/agence.html` | Création et modification d'une agence |
-| `pages/erreur.html` | Pages d'erreur (404, accès refusé, erreur serveur) |
+| `css/style.css` | Style sheet, desktop and mobile versions |
+| `js/app.js` | Desktop/Mobile button, drawer menu, confirmations before deleting |
+| `img/astronaute.svg` | Drawing of the 404 page |
+| `index.html` | Dashboard |
+| `pages/base.html` | Shared skeleton: title, menu, messages |
+| `pages/pied.html` | Footer: credit, language, display mode |
+| `pages/login.html` | Sign in |
+| `pages/missions.html` | Mission list |
+| `pages/mission.html` | Page of one mission |
+| `pages/formulaire.html` | Creating and editing a mission |
+| `pages/agences.html` | Agency list |
+| `pages/agence.html` | Creating and editing an agency |
+| `pages/erreur.html` | Error pages (404, access denied, server error) |
