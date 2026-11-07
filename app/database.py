@@ -1,6 +1,5 @@
-"""Connexion à la base SQLite, fichier de pays, mots de passe et jeu de données initial."""
+"""Connexion à la base SQLite, mots de passe et jeu de données initial."""
 
-import csv
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -23,15 +22,6 @@ data_dir.mkdir(exist_ok=True)
 
 database_url = f"sqlite:///{data_dir / 'orbital.db'}"
 engine = create_engine(database_url, echo=False, connect_args={"check_same_thread": False})
-
-
-def read_countries() -> dict[str, str]:
-    """Pays de data/liste_pays.csv : nom français (celui enregistré) -> nom anglais."""
-    with open(data_dir / "liste_pays.csv", encoding="utf-8-sig", newline="") as file:
-        return {row["name_fr"]: row["name_en"] for row in csv.DictReader(file, delimiter=";")}
-
-
-countries = read_countries()
 
 
 def create_tables() -> None:
@@ -68,11 +58,11 @@ def seed_if_empty() -> None:
         cnes = Agency(code="CNES", name="Centre National d'Études Spatiales",
                       country="France", founded_year=1961)
         nasa = Agency(code="NASA", name="National Aeronautics and Space Administration",
-                      country="Etats-Unis", founded_year=1958)
+                      country="États-Unis", founded_year=1958)
         esa = Agency(code="ESA", name="Agence Spatiale Européenne",
-                     country="France", founded_year=1975)
+                     country="Europe", founded_year=1975)
         spacex = Agency(code="SPACEX", name="Space Exploration Technologies",
-                        country="Etats-Unis", founded_year=2002)
+                        country="États-Unis", founded_year=2002)
         roscosmos = Agency(code="ROSCOSMOS", name="Agence Spatiale Fédérale Russe",
                            country="Russie", founded_year=1992)
         session.add_all([cnes, nasa, esa, spacex, roscosmos])

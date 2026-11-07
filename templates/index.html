@@ -156,7 +156,7 @@
                         <span class="code">{{ agency.code }}</span>
                         <span>{{ agency.name }}</span>
                     </td>
-                    <td data-label="{{ t('agency.country') }}" class="discret">{{ agency.country | country }}</td>
+                    <td data-label="{{ t('agency.country') }}" class="discret">{{ agency.country or "" }}</td>
                     <td data-label="{{ t('nav.missions') }}" class="nombre">{{ agency.mission_count }}</td>
                     <td data-label="{{ t('mission.budget') }} (M&euro;)" class="nombre">{{ agency.total_budget | money }}</td>
                 </tr>

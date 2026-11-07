@@ -10,7 +10,7 @@ from fastapi.templating import Jinja2Templates
 from jinja2 import pass_context
 from sqlmodel import Session, func, select
 
-from .database import countries, engine
+from .database import engine
 from .models import Mission, MissionStatus, destination_labels, status_labels
 
 call_sign = "ORBITAL-1"
@@ -99,7 +99,6 @@ messages = {
         "agency.name": "Nom",
         "agency.founded": "Année de création",
         "agency.namePlaceholder": "Agence spatiale canadienne",
-        "agency.chooseCountry": "Choisir un pays",
         "agency.hasMissions": "Impossible : {n} mission(s) rattachée(s) à cette agence.",
         "agency.confirmDelete": "Supprimer définitivement l'agence {code} ?",
         "rail.callSign": "Indicatif",
@@ -153,10 +152,11 @@ messages = {
         "error.agencyCodeFormat": "Entre 2 et 12 caractères : lettres, chiffres et tirets.",
         "error.agencyCodeTaken": "Le code agence {code} est déjà utilisé.",
         "error.agencyNameLength": "120 caractères maximum.",
-        "error.country": "Choisissez un pays de la liste.",
+        "error.countryLength": "80 caractères maximum.",
         "error.foundedYear": "Année entre 1900 et {max} attendue.",
         "error.notFoundTitle": "Introuvable",
         "error.lostLabel": "Signal perdu",
+        "error.lostTitle": "ERREUR 404 - PAGE INTROUVABLE",
         "error.lostImage": "Un astronaute dérive dans l'espace, son câble coupé",
         "error.lostText": "Attention, vous vous êtes égaré : la page que vous essayez de charger "
                           "n'existe pas ! Nos radars ont balayé tout le système solaire, deux fois, "
@@ -268,7 +268,6 @@ messages = {
         "agency.name": "Name",
         "agency.founded": "Year founded",
         "agency.namePlaceholder": "Canadian Space Agency",
-        "agency.chooseCountry": "Choose a country",
         "agency.hasMissions": "Not possible: {n} mission(s) still linked to this agency.",
         "agency.confirmDelete": "Delete agency {code} permanently?",
         "rail.callSign": "Call sign",
@@ -322,10 +321,11 @@ messages = {
         "error.agencyCodeFormat": "2 to 12 characters: letters, digits and hyphens.",
         "error.agencyCodeTaken": "Agency code {code} is already in use.",
         "error.agencyNameLength": "120 characters maximum.",
-        "error.country": "Choose a country from the list.",
+        "error.countryLength": "80 characters maximum.",
         "error.foundedYear": "Year between 1900 and {max} expected.",
         "error.notFoundTitle": "Not found",
         "error.lostLabel": "Signal lost",
+        "error.lostTitle": "ERROR 404 - PAGE NOT FOUND",
         "error.lostImage": "An astronaut drifting through space with a cut tether",
         "error.lostText": "Careful, you have wandered off course: the page you are trying to load "
                           "does not exist! Our radars swept the entire solar system, twice, without "
@@ -448,18 +448,6 @@ def countdown(days: int) -> str:
     return f"T-{days}" if days > 0 else f"T+{abs(days)}"
 
 
-def country_name(lang: str, value: str | None) -> str:
-    """Les pays sont enregistrés en français : en anglais on prend le nom du fichier de pays."""
-    if not value:
-        return ""
-    return countries.get(value, value) if lang == "en" else value
-
-
-@pass_context
-def country(context, value: str | None) -> str:
-    return country_name(context["lang"], value)
-
-
 @pass_context
 def money(context, value: Decimal | None, decimals: int = 2) -> str:
     """Montant en millions : 5 500,00 en français, 5,500.00 en anglais."""
@@ -533,4 +521,3 @@ templates.env.filters["short_date"] = short_date
 templates.env.filters["stamp"] = stamp
 templates.env.filters["countdown"] = countdown
 templates.env.filters["money"] = money
-templates.env.filters["country"] = country

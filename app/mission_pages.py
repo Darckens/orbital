@@ -268,7 +268,7 @@ def code_taken(session: Session, code: str, mission_id: Optional[int]) -> bool:
     return clash is not None and clash.id != mission_id
 
 
-def render_form(request: Request, session: Session, form: dict, errors: dict, status_code: int = 200):
+def render_form(request: Request, session: Session, form: dict, errors: dict):
     return templates.TemplateResponse(
         request=request,
         name="pages/formulaire.html",
@@ -281,7 +281,6 @@ def render_form(request: Request, session: Session, form: dict, errors: dict, st
             "all_destinations": list(Destination),
             "all_agencies": session.exec(select(Agency).order_by(Agency.name)).all(),
         },
-        status_code=status_code,
     )
 
 

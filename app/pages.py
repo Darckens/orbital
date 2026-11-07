@@ -2,7 +2,6 @@
 
 import logging
 import re
-import unicodedata
 from datetime import date, timedelta
 from decimal import Decimal
 from http import HTTPStatus
@@ -13,9 +12,9 @@ from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from sqlmodel import Session, func, select
 
 from . import mission_pages
-from .database import countries, get_session, verify_password
+from .database import get_session, verify_password
 from .models import Account, Agency, LaunchLog, Mission, MissionStatus, max_id
-from .web import country_name, current_lang, flash, messages, require_role, templates, translator
+from .web import flash, messages, require_role, templates, translator
 
 router = APIRouter(tags=["pages"])
 logger = logging.getLogger("orbital")
@@ -208,8 +207,8 @@ def validate_agency(form: dict, session: Session, t) -> tuple[dict, dict]:
         fail("name", t("error.agencyNameLength"))
 
     country = form["country"].strip()
-    if country and country not in countries:
-        fail("country", t("error.country"))
+    if len(country) > 80:
+        fail("country", t("error.countryLength"))
 
     year = None
     text = form["founded_year"].strip()
@@ -227,14 +226,8 @@ def mission_count(session: Session, agency_id: int) -> int:
     return session.exec(select(func.count(Mission.id)).where(Mission.agency_id == agency_id)).one()
 
 
-def sort_key(text: str) -> str:
-    """Ordre alphabétique sans tenir compte des accents : « États-Unis » se range avec les E."""
-    return unicodedata.normalize("NFD", text).encode("ascii", "ignore").decode().lower()
-
-
 def render_agency_form(request: Request, session: Session, form: dict, errors: dict,
                        agency: Agency | None = None):
-    lang = current_lang(request)
     return templates.TemplateResponse(
         request=request,
         name="pages/agence.html",
@@ -245,7 +238,6 @@ def render_agency_form(request: Request, session: Session, form: dict, errors: d
             "errors": errors,
             "agency": agency,
             "mission_count": mission_count(session, agency.id) if agency else 0,
-            "all_countries": sorted(countries, key=lambda name: sort_key(country_name(lang, name))),
         },
     )
 
@@ -370,7 +362,7 @@ def logout(request: Request):
     request.session.clear()
     if lang:
         request.session["lang"] = lang
-    return RedirectResponse(url="/?deconnecte", status_code=303)
+    return RedirectResponse(url="/login?deconnecte", status_code=303)
 
 
 @router.post("/langue")
@@ -384,8 +376,3 @@ def change_language(request: Request, lang: str = Form(default="fr"), back: str 
     if not back.startswith("/") or back.startswith(("//", "/\\")):
         back = "/"
     return RedirectResponse(url=back, status_code=303)
-
-
-@router.get("/acces-refuse", response_class=HTMLResponse)
-def access_denied(request: Request):
-    return render_error(request, "denied", 403, page_title="error.deniedTitle")

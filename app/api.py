@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlmodel import Session, func, select
 
-from .database import countries, get_session
+from .database import get_session
 from .models import Account, Agency, Destination, LaunchLog, LogLevel, Mission, MissionStatus, Role, max_id
 
 
@@ -25,20 +25,13 @@ class AgencyRead(BaseModel):
 class AgencyCreate(BaseModel):
     code: str = Field(pattern=r"^[A-Za-z0-9-]{2,12}$")
     name: str = Field(min_length=2, max_length=120)
-    country: Optional[str] = None
+    country: Optional[str] = Field(default=None, max_length=80)
     founded_year: Optional[int] = Field(default=None, ge=1900)
 
     @field_validator("code")
     @classmethod
     def upper_code(cls, code: str) -> str:
         return code.upper()
-
-    @field_validator("country")
-    @classmethod
-    def known_country(cls, country: Optional[str]) -> Optional[str]:
-        if country and country not in countries:
-            raise ValueError("pays absent de data/liste_pays.csv")
-        return country or None
 
     @field_validator("founded_year")
     @classmethod
@@ -283,7 +276,7 @@ def create_mission(data: MissionCreate, session: Session = Depends(get_session))
 @mission_router.put("/{mission_id}", response_model=MissionRead)
 def update_mission(mission_id: int, data: MissionUpdate, session: Session = Depends(get_session)):
     mission = load_mission(mission_id, session)
-    for field, value in data.model_dump(exclude_unset=True).items():
+    for field, value in data.model_dump(exclude_unset=True, exclude_none=True).items():
         setattr(mission, field, value)
     mission.updated_at = datetime.utcnow()
     mission.updated_by = "system"

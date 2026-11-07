@@ -45,12 +45,7 @@
 
                 <div class="champ{% if errors.country %} champ-invalide{% endif %}">
                     <label for="country">{{ t('agency.country') }}</label>
-                    <select id="country" name="country">
-                        <option value="">{{ t('agency.chooseCountry') }}</option>
-                        {% for c in all_countries %}
-                        <option value="{{ c }}"{% if form.country == c %} selected{% endif %}>{{ c | country }}</option>
-                        {% endfor %}
-                    </select>
+                    <input type="text" id="country" name="country" value="{{ form.country }}" maxlength="80">
                     {% if errors.country %}
                     <span class="texte-erreur">{{ erreurs('country') }}</span>
                     {% endif %}
