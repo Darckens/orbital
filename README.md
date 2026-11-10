@@ -70,7 +70,7 @@ On the first start, the database `data/orbital.db` is created and filled automat
 - If port 8000 is already in use: `uvicorn app.main:app --port 8001`.
 - Go back to the demo data: delete `data/orbital.db` and start again.
 - Uninstall everything: delete the project folder (the `.venv` is inside it).
-- Test on a phone (same Wi-Fi network as the computer): run `uvicorn app.main:app --host 0.0.0.0`, then open `http://COMPUTER_IP_ADDRESS:8000` in Firefox on the phone. The command `hostname -I` shows the computer's IP address (the first one in the list).
+- Test on a phone (same Wi-Fi network as the computer): run `uvicorn app.main:app --host 0.0.0.0`, then open `http://COMPUTER_IP_ADDRESS:8000` in Firefox on the phone. The command `hostname -I` shows the computer's IP address (the first one in the list). I tested it this way on a real Android phone (Samsung Galaxy A20) with Firefox: every page works in mobile mode, including creating, editing and deleting missions and agencies.
 
 ## Using the site
 
