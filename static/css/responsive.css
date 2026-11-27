@@ -445,25 +445,6 @@
     padding: 0 8px;
 }
 
-/* Mobile sur grand écran */
-@media (min-width: 861px) {
-    .mobile .conteneur,
-    .mobile .connexion {
-        max-width: 480px;
-        margin: 0 auto;
-        box-shadow: 0 0 0 1px var(--trait);
-    }
-
-    .mobile .menu,
-    .mobile .colonne-gauche::after {
-        left: calc(50% - 240px);
-    }
-
-    .mobile .colonne-gauche::after {
-        right: calc(50% - 240px);
-    }
-}
-
 /* Animations réduites */
 @media (prefers-reduced-motion: reduce) {
     .pastille-accent::before {

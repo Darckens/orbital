@@ -1,98 +1,69 @@
 # Orbital
 
-Project for the BAWE11 course (Bases du web), ENSIIE - 1A FISA, by Ibrahim BENKHERFELLAH.
+A small space mission control center: follow missions (status, launch date, budget, logbook) and manage the agencies that launch them, through web pages and a JSON API.
 
-Orbital is a small space mission control center. You can follow missions (status, launch date, budget, logbook) and manage the agencies that launch them.
+> Project for the BAWE11 course (Bases du web), ENSIIE, first year, by Ibrahim BENKHERFELLAH.
 
-Technologies: Python with FastAPI for the server, Jinja2 for the HTML pages, SQLite for the database, CSS and JavaScript without any framework on the client side.
+## Features
 
-## Running the site
+- **Dashboard**: next launch with countdown, missions by status, recent telemetry, agencies.
+- **Missions**: search, filters, sorting and pagination (criteria kept in the session), mission page with its logbook.
+- **Status workflow**: a mission goes from Draft to Planned, In flight, then Completed, and can be aborted at any step before the end. Any other transition is refused.
+- **Agencies**: create, edit and delete; deletion is refused while missions are still linked to the agency.
+- **Roles**: viewer, operator and administrator, with passwords hashed by bcrypt and signed session cookies.
+- **JSON API** with automatic documentation at `/docs`, protected by the same roles as the pages.
+- **French / English** interface and a **mobile layout** under 860 pixels wide.
 
-These steps start from a Linux machine without Python. You need an Internet connection during the installation (for `apt` and `pip`) and `sudo` rights to install Python. Measured on Debian 13 (Python 3.13), starting from a machine without Python:
+## Tech stack
 
-- Python: about 38 MB.
-- The project and its libraries (the `.venv` folder): about 84 MB.
-- The package lists downloaded by `apt update`: about 94 MB. They stay on the disk, but they are already there if `apt update` had been run before.
-- During the installation, apt also uses about 100 MB of temporary files, deleted by `apt clean`.
+Python 3.10+ · FastAPI · SQLModel (SQLAlchemy + Pydantic) · SQLite · Jinja2 · CSS and JavaScript without framework · bcrypt
 
-So once installed, the site takes about 215 MB, and the installation never needs more than about 235 MB of free space.
-
-### 1. Extract the archive
-
-```bash
-tar -xzf benkherfellah_ibrahim_fastapi.tar.gz
-cd benkherfellah_ibrahim_fastapi
-```
-
-All the following commands are run in this folder.
-
-### 2. Install Python
-
-Python 3.10 or newer is required. The command `python3 --version` shows the version already installed, if there is one.
-
-On Debian or Ubuntu:
+## Run it
 
 ```bash
-sudo apt update
-sudo apt install --no-install-recommends python3 python3-venv
-sudo apt clean
-```
-
-`--no-install-recommends` installs only what is strictly needed, and `apt clean` deletes the downloaded packages and apt's temporary files once the installation is done.
-
-On Fedora: `sudo dnf install python3` (the `venv` module is already included).
-
-There is no database server to install: SQLite comes with Python.
-
-### 3. Install the libraries
-
-```bash
+git clone https://github.com/Darckens/orbital.git
+cd orbital
 python3 -m venv .venv
-source .venv/bin/activate
-pip install --no-cache-dir -r requirements.txt
-```
-
-`--no-cache-dir` stops pip from keeping a copy of the downloaded files. The libraries are installed in the project's `.venv` folder, nothing is installed anywhere else.
-
-### 4. Start the server
-
-```bash
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 uvicorn app.main:app
 ```
 
-Then open http://127.0.0.1:8000 in Firefox: the dashboard is displayed.
+Then open http://127.0.0.1:8000. On the first start, `data/orbital.db` is created and filled with demo data (5 agencies, 7 missions, 3 accounts).
 
-The next times, just go back to the folder and run `source .venv/bin/activate` then `uvicorn app.main:app`.
+- Port 8000 already in use: `uvicorn app.main:app --port 8001`.
+- Back to the demo data: delete `data/orbital.db` and start again.
+- Test on a phone on the same network: `uvicorn app.main:app --host 0.0.0.0`, then open `http://<computer IP>:8000`.
 
-On the first start, the database `data/orbital.db` is created and filled automatically with demo data (5 agencies, 7 missions, 3 accounts). There is no SQL script to run.
+### Configuration
 
-- Stop the server: Ctrl+C.
-- If port 8000 is already in use: `uvicorn app.main:app --port 8001`.
-- Go back to the demo data: delete `data/orbital.db` and start again.
-- Uninstall everything: delete the project folder (the `.venv` is inside it).
-- Test on a phone (same Wi-Fi network as the computer): run `uvicorn app.main:app --host 0.0.0.0`, then open `http://COMPUTER_IP_ADDRESS:8000` in Firefox on the phone. The command `hostname -I` shows the computer's IP address (the first one in the list). I tested it this way on a real Android phone (Samsung Galaxy A20) with Firefox: every page works in mobile mode, including creating, editing and deleting missions and agencies.
+| Variable | Role |
+|---|---|
+| `ORBITAL_SECRET_KEY` | Key that signs the session cookies. Without it, a random key is generated at each start, so sessions are lost on restart. Set it for any shared deployment. |
+| `ORBITAL_PAGE_SIZE` | Missions per page in the list (default: 8). |
 
-## Using the site
+## Demo accounts
 
-Anyone can browse the site without signing in. To change data, you need an account:
+Anyone can browse the site without signing in. Changing data requires an account:
 
-| Username | Password | Role | What it can do |
+| Username | Password | Role | Can do |
 |---|---|---|---|
 | `visiteur` | `visiteur123` | Viewer | Browse only |
 | `operateur` | `operateur123` | Operator | Create and edit missions and agencies, change a status, write in the logbook |
-| `admin` | `admin123` | Administrator | Everything the operator does, plus delete a mission or an agency |
+| `admin` | `admin123` | Administrator | Everything the operator does, plus delete missions and agencies |
 
-The pages:
+## JSON API
 
-- **Dashboard** (`/`): next launch, missions by status, recent telemetry, agencies.
-- **Missions** (`/missions`): list with search, filters, sorting and pagination. Each mission has its own page with its logbook.
-- **Agencies** (`/agences`): list of the agencies, with their number of missions and their budget.
-- **Sign in** (`/login`).
+Reading endpoints are public. Writing requires a signed-in session with the Operator or Administrator role; deleting a mission and listing accounts require the Administrator role. Anonymous calls get `401`, insufficient roles get `403`.
 
-At the bottom of every page:
+In a browser, sign in on `/login`, then use the interactive documentation at `/docs`. With curl:
 
-- **FR / EN** changes the language of the site.
-- **Desktop / Mobile** changes the layout. Without a choice, the site uses the mobile mode on a screen 860 pixels wide or less. In mobile mode, the menu opens with the three-bar button at the top right.
+```bash
+curl -c cookies.txt -d "username=operateur&password=operateur123" http://127.0.0.1:8000/login
+curl -b cookies.txt -H "Content-Type: application/json" \
+     -d '{"code": "TEST-1", "name": "Test mission", "agency_id": 1, "destination": "MOON", "launch_date": "2030-01-01"}' \
+     http://127.0.0.1:8000/api/missions
+```
 
 ## File organization
 
@@ -124,7 +95,7 @@ app/
 └── errors.py            # error pages (404, access denied, server error) and redirect to sign in
 static/
 ├── css/                 # base, layout, components, dashboard, pages, responsive
-└── js/app.js            # Desktop/Mobile button, drawer menu, confirmations before deleting
+└── js/app.js            # mobile layout switch, drawer menu, confirmations before deleting
 templates/
 ├── index.html           # dashboard
 ├── img/astronaute.svg   # drawing of the 404 page

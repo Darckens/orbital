@@ -300,12 +300,6 @@ textarea:focus-visible {
     text-decoration-color: currentColor;
 }
 
-.pied .lien-bouton[aria-pressed="true"] {
-    color: var(--encre);
-    text-decoration: none;
-    cursor: default;
-}
-
 /* Tri des colonnes */
 .triable {
     padding: 0;

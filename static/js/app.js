@@ -2,41 +2,10 @@
     "use strict";
 
     var largeurMobile = 860;
-    var choix = lireChoix();
 
-    function lireChoix() {
-        try {
-            return localStorage.getItem("mode");
-        } catch (e) {
-            return null;
-        }
-    }
-
-    function memoriserChoix(mode) {
-        choix = mode;
-        try {
-            localStorage.setItem("mode", mode);
-        } catch (e) {
-            return;
-        }
-    }
-
+    // Mise en page mobile sous 860 pixels de large, bureau au-delà.
     function appliquerMode() {
-        var mode = choix;
-        if (mode !== "mobile" && mode !== "bureau") {
-            mode = window.innerWidth <= largeurMobile ? "mobile" : "bureau";
-        }
-        document.documentElement.className = mode;
-
-        var viewport = document.querySelector('meta[name="viewport"]');
-        var contenu = choix === "bureau" ? "width=1280" : "width=device-width, initial-scale=1";
-        if (viewport && viewport.getAttribute("content") !== contenu) {
-            viewport.setAttribute("content", contenu);
-        }
-
-        document.querySelectorAll("[data-mode]").forEach(function (bouton) {
-            bouton.setAttribute("aria-pressed", bouton.dataset.mode === mode ? "true" : "false");
-        });
+        document.documentElement.className = window.innerWidth <= largeurMobile ? "mobile" : "bureau";
     }
 
     appliquerMode();
@@ -44,13 +13,6 @@
 
     document.addEventListener("DOMContentLoaded", function () {
         appliquerMode();
-
-        document.querySelectorAll("[data-mode]").forEach(function (bouton) {
-            bouton.addEventListener("click", function () {
-                memoriserChoix(bouton.dataset.mode);
-                appliquerMode();
-            });
-        });
 
         var colonne = document.querySelector(".colonne-gauche");
         var menu = document.getElementById("menu");

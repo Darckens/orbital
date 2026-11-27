@@ -169,7 +169,5 @@
     "Destination.VENUS": "Venus",
     "Destination.JUPITER": "Jupiter",
     "Destination.DEEP_SPACE": "Deep space",
-    "footer.render": "Rendered in",
-    "footer.desktop": "Desktop",
-    "footer.mobile": "Mobile"
+    "footer.render": "Rendered in"
 }

@@ -158,7 +158,5 @@
     "Role.ADMIN": "Administrateur",
     "Role.OPERATOR": "Opérateur",
     "Role.VIEWER": "Observateur",
-    "footer.render": "Rendu en",
-    "footer.desktop": "Bureau",
-    "footer.mobile": "Mobile"
+    "footer.render": "Rendu en"
 }
