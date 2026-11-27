@@ -9,6 +9,7 @@ from sqlmodel import Session, func, select
 from ...database import get_session
 from ...models import Agency, Destination, LaunchLog, LogLevel, Mission, MissionStatus, max_id
 from ...schemas import LaunchLogCreate, LaunchLogRead, MissionCreate, MissionDetail, MissionRead, MissionUpdate, StatusChange
+from ...security import require_admin, require_operator
 
 router = APIRouter(prefix="/api/missions", tags=["missions"])
 
@@ -61,16 +62,17 @@ def get_mission(mission_id: int, session: Session = Depends(get_session)):
 
 
 @router.post("", response_model=MissionRead, status_code=201)
-def create_mission(data: MissionCreate, session: Session = Depends(get_session)):
+def create_mission(data: MissionCreate, session: Session = Depends(get_session),
+                   user: dict = Depends(require_operator)):
     if session.get(Agency, data.agency_id) is None:
         raise HTTPException(status_code=422, detail="Agence inexistante")
     if session.exec(select(Mission).where(func.upper(Mission.code) == data.code)).first():
         raise HTTPException(status_code=409, detail="Ce code de mission existe déjà")
 
-    mission = Mission(**data.model_dump(), created_by="system", updated_by="system")
+    mission = Mission(**data.model_dump(), created_by=user["username"], updated_by=user["username"])
     session.add(mission)
     session.flush()
-    session.add(LaunchLog(mission_id=mission.id, level=LogLevel.INFO, author="api",
+    session.add(LaunchLog(mission_id=mission.id, level=LogLevel.INFO, author=user["username"],
                           message=f"Mission créée au statut {mission.status.label}."))
     session.commit()
     session.refresh(mission)
@@ -78,12 +80,13 @@ def create_mission(data: MissionCreate, session: Session = Depends(get_session))
 
 
 @router.put("/{mission_id}", response_model=MissionRead)
-def update_mission(mission_id: int, data: MissionUpdate, session: Session = Depends(get_session)):
+def update_mission(mission_id: int, data: MissionUpdate, session: Session = Depends(get_session),
+                   user: dict = Depends(require_operator)):
     mission = load_mission(mission_id, session)
     for field, value in data.model_dump(exclude_unset=True, exclude_none=True).items():
         setattr(mission, field, value)
     mission.updated_at = datetime.utcnow()
-    mission.updated_by = "system"
+    mission.updated_by = user["username"]
     mission.version += 1
     session.add(mission)
     session.commit()
@@ -92,7 +95,8 @@ def update_mission(mission_id: int, data: MissionUpdate, session: Session = Depe
 
 
 @router.post("/{mission_id}/status", response_model=MissionRead)
-def change_status(mission_id: int, data: StatusChange, session: Session = Depends(get_session)):
+def change_status(mission_id: int, data: StatusChange, session: Session = Depends(get_session),
+                  user: dict = Depends(require_operator)):
     mission = load_mission(mission_id, session)
     if not mission.status.can_transition_to(data.target):
         raise HTTPException(
@@ -100,11 +104,11 @@ def change_status(mission_id: int, data: StatusChange, session: Session = Depend
             detail=f"Transition {mission.status.value} vers {data.target.value} interdite",
         )
     level = LogLevel.CRITICAL if data.target == MissionStatus.ABORTED else LogLevel.INFO
-    session.add(LaunchLog(mission_id=mission.id, level=level, author="api",
+    session.add(LaunchLog(mission_id=mission.id, level=level, author=user["username"],
                           message=f"Statut : {mission.status.label} -> {data.target.label}"))
     mission.status = data.target
     mission.updated_at = datetime.utcnow()
-    mission.updated_by = "system"
+    mission.updated_by = user["username"]
     mission.version += 1
     session.add(mission)
     session.commit()
@@ -113,7 +117,8 @@ def change_status(mission_id: int, data: StatusChange, session: Session = Depend
 
 
 @router.delete("/{mission_id}", status_code=204)
-def delete_mission(mission_id: int, session: Session = Depends(get_session)):
+def delete_mission(mission_id: int, session: Session = Depends(get_session),
+                   user: dict = Depends(require_admin)):
     mission = load_mission(mission_id, session)
     session.delete(mission)
     session.commit()
@@ -126,9 +131,10 @@ def mission_logs(mission_id: int, session: Session = Depends(get_session)):
 
 
 @router.post("/{mission_id}/logs", response_model=LaunchLogRead, status_code=201)
-def add_log(mission_id: int, data: LaunchLogCreate, session: Session = Depends(get_session)):
+def add_log(mission_id: int, data: LaunchLogCreate, session: Session = Depends(get_session),
+            user: dict = Depends(require_operator)):
     mission = load_mission(mission_id, session)
-    entry = LaunchLog(mission_id=mission.id, level=data.level, message=data.message, author="api")
+    entry = LaunchLog(mission_id=mission.id, level=data.level, message=data.message, author=user["username"])
     session.add(entry)
     session.commit()
     session.refresh(entry)

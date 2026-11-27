@@ -9,6 +9,7 @@ from sqlmodel import Session, select
 from ...database import get_session
 from ...models import Account, Mission, MissionStatus
 from ...schemas import AccountRead, FleetStats
+from ...security import require_admin
 
 router = APIRouter(tags=["système"])
 
@@ -47,7 +48,7 @@ def fleet_stats(session: Session = Depends(get_session)):
 
 
 @router.get("/api/accounts", response_model=list[AccountRead])
-def list_accounts(session: Session = Depends(get_session)):
+def list_accounts(session: Session = Depends(get_session), user: dict = Depends(require_admin)):
     accounts = session.exec(select(Account).order_by(Account.username)).all()
     return [
         AccountRead(

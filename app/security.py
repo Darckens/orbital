@@ -33,3 +33,13 @@ def require_role(request: Request, *roles: str) -> dict:
     if not has_role(user, *roles):
         raise HTTPException(status_code=403)
     return user
+
+
+def require_operator(request: Request) -> dict:
+    """Dépendance de l'API : écriture réservée aux rôles Opérateur et Administrateur."""
+    return require_role(request, "OPERATOR", "ADMIN")
+
+
+def require_admin(request: Request) -> dict:
+    """Dépendance de l'API : suppressions et liste des comptes réservées à l'Administrateur."""
+    return require_role(request, "ADMIN")

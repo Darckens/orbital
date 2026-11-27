@@ -6,6 +6,7 @@ from sqlmodel import Session, func, select
 from ...database import get_session
 from ...models import Agency, Mission, max_id
 from ...schemas import AgencyCreate, AgencyRead, MissionRead
+from ...security import require_operator
 
 router = APIRouter(prefix="/api/agencies", tags=["agences"])
 
@@ -31,7 +32,8 @@ def agency_missions(agency_id: int, session: Session = Depends(get_session)):
 
 
 @router.post("", response_model=AgencyRead, status_code=201)
-def create_agency(data: AgencyCreate, session: Session = Depends(get_session)):
+def create_agency(data: AgencyCreate, session: Session = Depends(get_session),
+                  user: dict = Depends(require_operator)):
     if session.exec(select(Agency).where(func.upper(Agency.code) == data.code)).first():
         raise HTTPException(status_code=409, detail="Ce code d'agence existe déjà")
     agency = Agency(**data.model_dump())
