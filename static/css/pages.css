@@ -1,0 +1,245 @@
+/* Page 404 */
+.perdu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 380px);
+    align-items: center;
+    gap: 24px 40px;
+    padding: 40px 44px;
+}
+
+.perdu-image svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.perdu > * {
+    position: relative;
+    z-index: 1;
+}
+
+.perdu-code {
+    margin: 10px 0 0;
+    font-size: 96px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--blanc);
+}
+
+.perdu h2 {
+    margin-top: 14px;
+    font-size: 28px;
+    letter-spacing: .04em;
+    color: var(--blanc);
+}
+
+.perdu-texte {
+    max-width: 62ch;
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--sombre-doux);
+}
+
+.perdu-detail {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--sombre-etiquette);
+}
+
+.perdu-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.perdu-actions a:not(.bouton) {
+    color: var(--blanc);
+    text-decoration-color: var(--sombre-souligne);
+}
+
+/* Formulaire de mission */
+.grille-formulaire {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.grille-formulaire .sur-deux {
+    grid-column: span 2;
+}
+
+.actions-formulaire {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding-top: 6px;
+}
+
+.texte-erreur {
+    color: var(--rouge);
+    font-size: 13px;
+}
+
+.champ-invalide input,
+.champ-invalide select,
+.champ-invalide textarea {
+    border-color: var(--rouge);
+    background-color: var(--rouge-champ);
+}
+
+.aide {
+    font-size: 12.5px;
+    color: var(--texte-pale);
+}
+
+.aide-suppression {
+    margin-top: 8px;
+}
+
+/* Fiche de mission */
+.fiche {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 28px;
+    margin: 0;
+}
+
+.fiche dt {
+    font-size: 12.5px;
+    color: var(--texte-doux);
+    margin-bottom: 3px;
+}
+
+.fiche dd {
+    margin: 0;
+    font-size: 15px;
+}
+
+.fiche dd.grand {
+    font-size: 19px;
+}
+
+.fiche-audit {
+    margin-top: 24px;
+    grid-template-columns: 1fr;
+}
+
+.texte {
+    max-width: 68ch;
+    color: var(--texte-doux);
+    line-height: 1.7;
+}
+
+.texte-mission {
+    margin-top: 22px;
+}
+
+.rangee-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.rangee-actions form {
+    display: inline;
+}
+
+.zone-suppression {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--trait);
+}
+
+/* Connexion */
+.connexion {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    padding: 40px 20px 24px;
+}
+
+.connexion > .pied {
+    width: 100%;
+    max-width: 900px;
+}
+
+.carte-connexion {
+    width: 100%;
+    max-width: 396px;
+    background-color: var(--blanc);
+    border: 1px solid var(--trait);
+    border-radius: 2px;
+    padding: 30px;
+}
+
+.marque-connexion {
+    font-family: var(--police-titre);
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    margin: 0 0 4px;
+}
+
+.sous-titre-connexion {
+    margin-top: 0;
+}
+
+.formulaire-connexion {
+    margin-top: 20px;
+}
+
+.empile > * + * {
+    margin-top: 14px;
+}
+
+.comptes-demo {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--trait);
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+.comptes-demo table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 12.5px;
+}
+
+.comptes-demo td {
+    padding: 3px 0;
+}
+
+.comptes-demo td:last-child {
+    text-align: right;
+    color: var(--texte-pale);
+}
+
+.retour-connexion {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* Textes longs */
+.entete > div {
+    min-width: 0;
+}
+
+.entete h2,
+.entete p,
+.nom-mission,
+.texte,
+.journal .message,
+.tableau td a,
+.tableau td .lien-bouton,
+.tableau td span:not(.code) {
+    overflow-wrap: anywhere;
+}

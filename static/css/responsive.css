@@ -1,0 +1,477 @@
+/* Écran moyen */
+@media (max-width: 1240px) {
+    .bureau .tableau th,
+    .bureau .tableau td {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .bureau .tableau th {
+        white-space: normal;
+    }
+
+    .bureau .secondaire {
+        display: none;
+    }
+}
+
+@media (max-width: 1080px) {
+    .deux-colonnes,
+    .deux-moities {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .perdu {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .perdu-image {
+        order: -1;
+        max-width: 240px;
+    }
+}
+
+/* Mobile */
+.mobile .conteneur {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+}
+
+.mobile .colonne-gauche {
+    z-index: 10;
+    height: 60px;
+    overflow: visible;
+    padding: 0;
+}
+
+.mobile .titre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px 8px 18px;
+}
+
+.mobile .titre h1 {
+    font-size: 22px;
+}
+
+.mobile .titre h1 a {
+    display: inline-block;
+    padding: 11px 0;
+}
+
+.mobile .titre p {
+    display: none;
+}
+
+.mobile .bouton-menu {
+    display: inline-flex;
+}
+
+.mobile .menu {
+    position: fixed;
+    top: 60px;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: 280px;
+    max-width: 85%;
+    overflow-y: auto;
+    padding-bottom: 18px;
+    background-color: var(--encre);
+    box-shadow: 14px 0 28px var(--ombre);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility .25s;
+}
+
+.mobile .ouvert .menu {
+    transform: none;
+    visibility: visible;
+}
+
+.mobile .colonne-gauche::after {
+    content: "";
+    position: fixed;
+    top: 60px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    background-color: var(--voile);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, visibility .25s;
+}
+
+.mobile .ouvert::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile .sommaire {
+    padding: 8px 0;
+}
+
+.mobile .sommaire a {
+    padding: 13px 22px;
+    font-size: 16px;
+}
+
+.mobile .etat-flotte {
+    padding: 14px 22px 16px;
+}
+
+.mobile .bot a,
+.mobile .bot .lien-bouton {
+    display: inline-block;
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.mobile .colonne-droite {
+    padding: 20px 16px 24px;
+}
+
+.mobile .entete {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.mobile .entete h2 {
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+.mobile .bouton {
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 15px;
+}
+
+.mobile .bouton-petit {
+    padding: 10px 16px;
+    font-size: 14px;
+}
+
+.mobile .actions-entete .bouton,
+.mobile .actions-formulaire .bouton {
+    flex: 1 1 auto;
+}
+
+.mobile .tete-bloc a,
+.mobile .tete-bloc .lien-bouton,
+.mobile .perdu-actions a:not(.bouton),
+.mobile .retour-connexion a {
+    display: inline-block;
+    min-width: 44px;
+    padding: 12px 0;
+    text-align: center;
+}
+
+.mobile .deux-colonnes,
+.mobile .deux-moities,
+.mobile .grille-formulaire,
+.mobile .fiche,
+.mobile .perdu {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.mobile .grille-formulaire .sur-deux {
+    grid-column: span 1;
+}
+
+.mobile .prochain-tir {
+    min-height: 0;
+    padding: 22px 20px;
+}
+
+.mobile .compte-a-rebours {
+    font-size: 52px;
+}
+
+.mobile .nom-mission {
+    font-size: 21px;
+}
+
+.mobile .nom-mission a {
+    display: inline-block;
+    padding: 8px 0;
+}
+
+.mobile .indicateurs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mobile .indicateurs > div {
+    padding: 12px 14px;
+}
+
+.mobile .indicateurs > div:nth-child(3) {
+    border-left: 0;
+}
+
+.mobile .indicateurs > div:nth-child(n + 3) {
+    border-top: 1px solid var(--trait);
+}
+
+.mobile .indicateurs dd {
+    font-size: 22px;
+}
+
+.mobile .journal li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+}
+
+.mobile .journal-niveaux li {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+}
+
+.mobile .journal-niveaux .message {
+    grid-column: 1 / -1;
+}
+
+.mobile .ajout-journal {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.mobile .ajout-journal select {
+    width: 100%;
+}
+
+.mobile .filtres {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 16px;
+}
+
+.mobile .champ-large {
+    flex: none;
+}
+
+.mobile .champ-case {
+    padding-bottom: 0;
+}
+
+.mobile .champ-case label {
+    flex-grow: 1;
+    padding: 10px 0;
+    font-size: 15px;
+}
+
+.mobile .filtres .bouton {
+    width: 100%;
+}
+
+.mobile input[type="text"],
+.mobile input[type="search"],
+.mobile input[type="password"],
+.mobile input[type="number"],
+.mobile input[type="date"],
+.mobile select {
+    min-height: 44px;
+    font-size: 16px;
+}
+
+.mobile textarea {
+    font-size: 16px;
+}
+
+.mobile input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+}
+
+.mobile .tableau,
+.mobile .tableau tbody,
+.mobile .tableau tr {
+    display: block;
+}
+
+.mobile .tableau thead {
+    display: none;
+}
+
+.mobile .tableau tr {
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--trait);
+}
+
+.mobile .tableau tbody tr:last-child {
+    border-bottom: 0;
+}
+
+.mobile .tableau tbody tr:hover {
+    background-color: transparent;
+}
+
+.mobile .tableau td {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0;
+    border-bottom: 0;
+    text-align: right;
+}
+
+.mobile .tableau td::before {
+    content: attr(data-label);
+    flex: none;
+    margin-right: auto;
+    font-family: var(--police);
+    font-size: 12.5px;
+    color: var(--texte-doux);
+    text-align: left;
+}
+
+.mobile .tableau a,
+.mobile .tableau .lien-bouton {
+    padding: 10px 0;
+}
+
+.mobile .tableau .avancement {
+    flex: 0 1 160px;
+}
+
+.mobile .tableau-tri thead {
+    display: block;
+    border-bottom: 1px solid var(--trait-fort);
+}
+
+.mobile .tableau-tri thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 18px;
+    border-bottom: 0;
+}
+
+.mobile .tableau-tri thead tr::before {
+    content: attr(data-label);
+    width: 100%;
+    font-size: 12.5px;
+    color: var(--texte-doux);
+}
+
+.mobile .tableau-tri th {
+    display: none;
+    padding: 0;
+    border-bottom: 0;
+}
+
+.mobile .tableau-tri th:has(.triable) {
+    display: block;
+}
+
+.mobile .triable {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--trait);
+    border-radius: 2px;
+    background-color: var(--blanc);
+    font-size: 13.5px;
+}
+
+.mobile .pagination {
+    flex-direction: column;
+}
+
+.mobile .pages {
+    justify-content: center;
+}
+
+.mobile .pages button,
+.mobile .pages span {
+    min-width: 44px;
+    padding: 0 10px;
+    line-height: 42px;
+}
+
+.mobile .perdu {
+    gap: 20px;
+    padding: 28px 22px;
+}
+
+.mobile .perdu-image {
+    order: -1;
+    max-width: 200px;
+}
+
+.mobile .perdu-code {
+    font-size: 72px;
+}
+
+.mobile .perdu h2 {
+    font-size: 22px;
+}
+
+.mobile .connexion {
+    padding: 24px 16px 16px;
+}
+
+.mobile .carte-connexion {
+    padding: 24px 20px;
+}
+
+.mobile .pied {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.mobile .reglages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 28px;
+}
+
+.mobile .reglages > span {
+    width: 100%;
+}
+
+.mobile .pied .lien-bouton {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+}
+
+/* Mobile sur grand écran */
+@media (min-width: 861px) {
+    .mobile .conteneur,
+    .mobile .connexion {
+        max-width: 480px;
+        margin: 0 auto;
+        box-shadow: 0 0 0 1px var(--trait);
+    }
+
+    .mobile .menu,
+    .mobile .colonne-gauche::after {
+        left: calc(50% - 240px);
+    }
+
+    .mobile .colonne-gauche::after {
+        right: calc(50% - 240px);
+    }
+}
+
+/* Animations réduites */
+@media (prefers-reduced-motion: reduce) {
+    .pastille-accent::before {
+        animation: none;
+    }
+
+    .mobile .menu,
+    .mobile .colonne-gauche::after {
+        transition: none;
+    }
+}

@@ -96,36 +96,37 @@ At the bottom of every page:
 
 ## File organization
 
-At first, the code was split into smaller files: one file per group of routes, one for the API schemas, one for the passwords, one for the demo data. The subject limits the server part to 10 files and the client part to 15, so I merged what belonged together to stay within these limits. That is why some files are quite long (`mission_pages.py`, `web.py`, `style.css`). Each file still has a single role, given in the tables below.
-
-Server part (9 files):
-
-| File | Role |
-|---|---|
-| `app/main.py` | Creation of the application, sessions, static files |
-| `app/database.py` | Connection to SQLite, passwords, demo data |
-| `app/models.py` | Database tables and lists of values (statuses, destinations...) |
-| `app/web.py` | Tools shared by the pages: FR/EN translations, formatting, roles |
-| `app/pages.py` | Dashboard, agencies, sign in, error pages |
-| `app/mission_pages.py` | Mission pages |
-| `app/api.py` | JSON API (automatic documentation at `/docs`) |
-| `app/__init__.py` | Empty file, needed by Python |
-| `requirements.txt` | Libraries to install |
-
-Client part (13 files, in `templates/`):
-
-| File | Role |
-|---|---|
-| `css/style.css` | Style sheet, desktop and mobile versions |
-| `js/app.js` | Desktop/Mobile button, drawer menu, confirmations before deleting |
-| `img/astronaute.svg` | Drawing of the 404 page |
-| `index.html` | Dashboard |
-| `pages/base.html` | Shared skeleton: title, menu, messages |
-| `pages/pied.html` | Footer: credit, language, display mode |
-| `pages/login.html` | Sign in |
-| `pages/missions.html` | Mission list |
-| `pages/mission.html` | Page of one mission |
-| `pages/formulaire.html` | Creating and editing a mission |
-| `pages/agences.html` | Agency list |
-| `pages/agence.html` | Creating and editing an agency |
-| `pages/erreur.html` | Error pages (404, access denied, server error) |
+```
+app/
+├── main.py              # creation of the application: sessions, error handlers, static files, routes
+├── config.py            # settings: paths, environment variables, application identity
+├── database.py          # connection to SQLite
+├── security.py          # password hashing (bcrypt) and role checks
+├── seed.py              # demo data inserted on the first start
+├── models/
+│   ├── enums.py         # statuses, destinations, log levels, roles and allowed status transitions
+│   └── tables.py        # database tables: agencies, missions, logbook, accounts
+├── schemas.py           # JSON API input and output schemas
+├── services/
+│   ├── agencies.py      # agency statistics, form reading and validation
+│   ├── mission_search.py  # mission list: search criteria kept in session, sorting, pagination
+│   └── missions.py      # mission form validation, status changes, logbook
+├── routers/
+│   ├── dashboard.py     # dashboard (/)
+│   ├── missions.py      # mission pages (/missions)
+│   ├── agencies.py      # agency pages (/agences)
+│   ├── auth.py          # sign in, sign out, language
+│   └── api/             # JSON API (/api, automatic documentation at /docs)
+├── i18n.py              # FR/EN translations
+├── locales/             # fr.json, en.json
+├── templating.py        # Jinja2 templates, data shared by every page, flash messages
+├── formatting.py        # display filters: dates, countdown, amounts
+└── errors.py            # error pages (404, access denied, server error) and redirect to sign in
+static/
+├── css/                 # base, layout, components, dashboard, pages, responsive
+└── js/app.js            # Desktop/Mobile button, drawer menu, confirmations before deleting
+templates/
+├── index.html           # dashboard
+├── img/astronaute.svg   # drawing of the 404 page
+└── pages/               # shared skeleton, footer, sign in, missions, agencies, error pages
+```

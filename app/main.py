@@ -1,6 +1,5 @@
 """Application Orbital : centre de contrôle de missions spatiales."""
 
-import os
 from contextlib import asynccontextmanager
 from time import perf_counter
 
@@ -9,8 +8,12 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import api, mission_pages, pages
-from .database import create_tables, seed_if_empty
+from . import errors
+from .config import secret_key
+from .database import create_tables
+from .routers import agencies, auth, dashboard, missions
+from .routers.api import router as api_router
+from .seed import seed_if_empty
 
 
 @asynccontextmanager
@@ -42,17 +45,15 @@ async def measure_time(request: Request, call_next):
     return response
 
 
-app.add_middleware(
-    SessionMiddleware,
-    secret_key=os.environ.get("ORBITAL_SECRET_KEY", "orbital-developpement"),
-)
+app.add_middleware(SessionMiddleware, secret_key=secret_key)
 
-app.add_exception_handler(StarletteHTTPException, pages.http_error)
-app.add_exception_handler(Exception, pages.server_error)
+app.add_exception_handler(StarletteHTTPException, errors.http_error)
+app.add_exception_handler(Exception, errors.server_error)
 
-app.mount("/static/css", StaticFiles(directory="templates/css"), name="css")
-app.mount("/static/js", StaticFiles(directory="templates/js"), name="js")
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
-app.include_router(pages.router)
-app.include_router(mission_pages.router)
-app.include_router(api.router)
+app.include_router(dashboard.router)
+app.include_router(agencies.router)
+app.include_router(auth.router)
+app.include_router(missions.router)
+app.include_router(api_router)
