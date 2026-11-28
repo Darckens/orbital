@@ -1,4 +1,4 @@
-"""API JSON : état du service, statistiques de la flotte et comptes."""
+"""JSON API: service status, fleet statistics and accounts."""
 
 from datetime import date
 from decimal import Decimal
@@ -11,7 +11,7 @@ from ...models import Account, Mission, MissionStatus
 from ...schemas import AccountRead, FleetStats
 from ...security import require_admin
 
-router = APIRouter(tags=["système"])
+router = APIRouter(tags=["system"])
 
 
 @router.get("/api/status")

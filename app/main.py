@@ -1,4 +1,4 @@
-"""Application Orbital : centre de contrôle de missions spatiales."""
+"""Orbital application: a space mission control center."""
 
 from contextlib import asynccontextmanager
 from time import perf_counter
@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="Orbital API",
-    description="Centre de contrôle de missions spatiales.",
+    description="Space mission control center.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -33,10 +33,10 @@ app = FastAPI(
 
 @app.middleware("http")
 async def measure_time(request: Request, call_next):
-    """Note l'heure d'arrivée de la requête, pour le « Rendu en N ms » du pied de page.
+    """Record when the request arrives, for the "Rendered in N ms" footer line.
 
-    Au passage, interdit au navigateur de garder le CSS et le JS en cache :
-    une modification de style se voit dès le rechargement de la page.
+    Also stops the browser from caching CSS and JS, so a style change
+    shows up as soon as the page is reloaded.
     """
     request.state.started = perf_counter()
     response = await call_next(request)

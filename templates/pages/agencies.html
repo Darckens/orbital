@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h2>{{ t('nav.agencies') }}</h2>
+    </div>
+    {% if can_write %}
+    <div class="header-actions">
+        <a class="button button-red" href="/agencies/new">{{ t('agency.new') }}</a>
+    </div>
+    {% endif %}
+</header>
+
+<div class="panel panel-single">
+    <div class="panel-head">
+        <h3>{{ t('agency.count', n=(agency_stats | length)) }}</h3>
+    </div>
+    <div class="table-frame">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>{{ t('mission.code') }}</th>
+                    <th>{{ t('mission.agency') }}</th>
+                    <th>{{ t('agency.country') }}</th>
+                    <th class="number">{{ t('nav.missions') }}</th>
+                    <th class="number">{{ t('agency.totalBudget') }}</th>
+                    <th class="secondary">{{ t('agency.share') }}</th>
+                    {% if can_write %}
+                    <th></th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for agency in agency_stats %}
+                <tr>
+                    <td data-label="{{ t('mission.code') }}"><span class="code">{{ agency.code }}</span></td>
+                    <td data-label="{{ t('mission.agency') }}">
+                        <form method="post" action="/missions/filter">
+                            <input type="hidden" name="agency" value="{{ agency.id }}">
+                            <button type="submit" class="link-button link-ink">{{ agency.name }}</button>
+                        </form>
+                    </td>
+                    <td data-label="{{ t('agency.country') }}" class="subtle">{{ agency.country or "" }}</td>
+                    <td data-label="{{ t('nav.missions') }}" class="number">{{ agency.mission_count }}</td>
+                    <td data-label="{{ t('agency.totalBudget') }}" class="number">{{ agency.total_budget | money }}</td>
+                    <td data-label="{{ t('agency.share') }}" class="secondary">
+                        <span class="progress progress-agency">
+                            <span style="width: {{ agency.share }}%"></span>
+                        </span>
+                    </td>
+                    {% if can_write %}
+                    <td data-label="" class="number"><a href="/agencies/{{ agency.id }}/edit">{{ t('action.edit') }}</a></td>
+                    {% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,6 @@
 # Orbital
 
-A small space mission control center: follow missions (status, launch date, budget, logbook) and manage the agencies that launch them, through web pages and a JSON API.
+A small space mission control center: follow missions (status, launch date, budget, logbook) and manage the agencies that launch them, through web pages and a JSON API. Built with FastAPI, SQLModel, SQLite and Jinja2.
 
 > Project for the BAWE11 course (Bases du web), ENSIIE, first year, by Ibrahim BENKHERFELLAH.
 
@@ -13,10 +13,6 @@ A small space mission control center: follow missions (status, launch date, budg
 - **Roles**: viewer, operator and administrator, with passwords hashed by bcrypt and signed session cookies.
 - **JSON API** with automatic documentation at `/docs`, protected by the same roles as the pages.
 - **French / English** interface and a **mobile layout** under 860 pixels wide.
-
-## Tech stack
-
-Python 3.10+ · FastAPI · SQLModel (SQLAlchemy + Pydantic) · SQLite · Jinja2 · CSS and JavaScript without framework · bcrypt
 
 ## Run it
 
@@ -65,39 +61,6 @@ curl -b cookies.txt -H "Content-Type: application/json" \
      http://127.0.0.1:8000/api/missions
 ```
 
-## File organization
+## License
 
-```
-app/
-├── main.py              # creation of the application: sessions, error handlers, static files, routes
-├── config.py            # settings: paths, environment variables, application identity
-├── database.py          # connection to SQLite
-├── security.py          # password hashing (bcrypt) and role checks
-├── seed.py              # demo data inserted on the first start
-├── models/
-│   ├── enums.py         # statuses, destinations, log levels, roles and allowed status transitions
-│   └── tables.py        # database tables: agencies, missions, logbook, accounts
-├── schemas.py           # JSON API input and output schemas
-├── services/
-│   ├── agencies.py      # agency statistics, form reading and validation
-│   ├── mission_search.py  # mission list: search criteria kept in session, sorting, pagination
-│   └── missions.py      # mission form validation, status changes, logbook
-├── routers/
-│   ├── dashboard.py     # dashboard (/)
-│   ├── missions.py      # mission pages (/missions)
-│   ├── agencies.py      # agency pages (/agences)
-│   ├── auth.py          # sign in, sign out, language
-│   └── api/             # JSON API (/api, automatic documentation at /docs)
-├── i18n.py              # FR/EN translations
-├── locales/             # fr.json, en.json
-├── templating.py        # Jinja2 templates, data shared by every page, flash messages
-├── formatting.py        # display filters: dates, countdown, amounts
-└── errors.py            # error pages (404, access denied, server error) and redirect to sign in
-static/
-├── css/                 # base, layout, components, dashboard, pages, responsive
-└── js/app.js            # mobile layout switch, drawer menu, confirmations before deleting
-templates/
-├── index.html           # dashboard
-├── img/astronaute.svg   # drawing of the 404 page
-└── pages/               # shared skeleton, footer, sign in, missions, agencies, error pages
-```
+Released under the [MIT License](LICENSE).

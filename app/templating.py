@@ -1,4 +1,4 @@
-"""Gabarits Jinja2 : données communes à toutes les pages, filtres et messages flash."""
+"""Jinja2 templates: data shared by every page, filters and flash messages."""
 
 from datetime import date
 from time import perf_counter
@@ -20,7 +20,7 @@ def flash(request: Request, kind: str, message: str) -> None:
 
 
 def global_context(request: Request) -> dict:
-    """Données présentes sur toutes les pages : barre latérale, langue, messages."""
+    """Data present on every page: sidebar, language, messages."""
     lang = current_lang(request)
     t = translator(request)
     session = request.scope.get("session") or {}

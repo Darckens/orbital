@@ -1,50 +1,50 @@
-/* Écran moyen */
+/* Medium screen */
 @media (max-width: 1240px) {
-    .bureau .tableau th,
-    .bureau .tableau td {
+    .desktop .table th,
+    .desktop .table td {
         padding-left: 6px;
         padding-right: 6px;
     }
 
-    .bureau .tableau th {
+    .desktop .table th {
         white-space: normal;
     }
 
-    .bureau .secondaire {
+    .desktop .secondary {
         display: none;
     }
 }
 
 @media (max-width: 1080px) {
-    .deux-colonnes,
-    .deux-moities {
+    .two-columns,
+    .two-halves {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .perdu {
+    .lost {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .perdu-image {
+    .lost-image {
         order: -1;
         max-width: 240px;
     }
 }
 
 /* Mobile */
-.mobile .conteneur {
+.mobile .container {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
 }
 
-.mobile .colonne-gauche {
+.mobile .sidebar {
     z-index: 10;
     height: 60px;
     overflow: visible;
     padding: 0;
 }
 
-.mobile .titre {
+.mobile .title {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -52,20 +52,20 @@
     padding: 8px 12px 8px 18px;
 }
 
-.mobile .titre h1 {
+.mobile .title h1 {
     font-size: 22px;
 }
 
-.mobile .titre h1 a {
+.mobile .title h1 a {
     display: inline-block;
     padding: 11px 0;
 }
 
-.mobile .titre p {
+.mobile .title p {
     display: none;
 }
 
-.mobile .bouton-menu {
+.mobile .menu-button {
     display: inline-flex;
 }
 
@@ -79,19 +79,19 @@
     max-width: 85%;
     overflow-y: auto;
     padding-bottom: 18px;
-    background-color: var(--encre);
-    box-shadow: 14px 0 28px var(--ombre);
+    background-color: var(--ink);
+    box-shadow: 14px 0 28px var(--shadow);
     transform: translateX(-100%);
     visibility: hidden;
     transition: transform .25s ease, visibility .25s;
 }
 
-.mobile .ouvert .menu {
+.mobile .open .menu {
     transform: none;
     visibility: visible;
 }
 
-.mobile .colonne-gauche::after {
+.mobile .sidebar::after {
     content: "";
     position: fixed;
     top: 60px;
@@ -99,174 +99,174 @@
     bottom: 0;
     left: 0;
     z-index: 1;
-    background-color: var(--voile);
+    background-color: var(--overlay);
     opacity: 0;
     visibility: hidden;
     transition: opacity .25s, visibility .25s;
 }
 
-.mobile .ouvert::after {
+.mobile .open::after {
     opacity: 1;
     visibility: visible;
 }
 
-.mobile .sommaire {
+.mobile .summary {
     padding: 8px 0;
 }
 
-.mobile .sommaire a {
+.mobile .summary a {
     padding: 13px 22px;
     font-size: 16px;
 }
 
-.mobile .etat-flotte {
+.mobile .fleet-status {
     padding: 14px 22px 16px;
 }
 
 .mobile .bot a,
-.mobile .bot .lien-bouton {
+.mobile .bot .link-button {
     display: inline-block;
     padding: 10px 0;
     font-size: 15px;
 }
 
-.mobile .colonne-droite {
+.mobile .main-column {
     padding: 20px 16px 24px;
 }
 
-.mobile .entete {
+.mobile .page-header {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
 }
 
-.mobile .entete h2 {
+.mobile .page-header h2 {
     font-size: 27px;
     overflow-wrap: anywhere;
 }
 
-.mobile .bouton {
+.mobile .button {
     justify-content: center;
     min-height: 44px;
     padding: 10px 18px;
     font-size: 15px;
 }
 
-.mobile .bouton-petit {
+.mobile .button-small {
     padding: 10px 16px;
     font-size: 14px;
 }
 
-.mobile .actions-entete .bouton,
-.mobile .actions-formulaire .bouton {
+.mobile .header-actions .button,
+.mobile .form-actions .button {
     flex: 1 1 auto;
 }
 
-.mobile .tete-bloc a,
-.mobile .tete-bloc .lien-bouton,
-.mobile .perdu-actions a:not(.bouton),
-.mobile .retour-connexion a {
+.mobile .panel-head a,
+.mobile .panel-head .link-button,
+.mobile .lost-actions a:not(.button),
+.mobile .login-back a {
     display: inline-block;
     min-width: 44px;
     padding: 12px 0;
     text-align: center;
 }
 
-.mobile .deux-colonnes,
-.mobile .deux-moities,
-.mobile .grille-formulaire,
-.mobile .fiche,
-.mobile .perdu {
+.mobile .two-columns,
+.mobile .two-halves,
+.mobile .form-grid,
+.mobile .sheet,
+.mobile .lost {
     grid-template-columns: minmax(0, 1fr);
 }
 
-.mobile .grille-formulaire .sur-deux {
+.mobile .form-grid .span-two {
     grid-column: span 1;
 }
 
-.mobile .prochain-tir {
+.mobile .next-launch {
     min-height: 0;
     padding: 22px 20px;
 }
 
-.mobile .compte-a-rebours {
+.mobile .countdown {
     font-size: 52px;
 }
 
-.mobile .nom-mission {
+.mobile .mission-name {
     font-size: 21px;
 }
 
-.mobile .nom-mission a {
+.mobile .mission-name a {
     display: inline-block;
     padding: 8px 0;
 }
 
-.mobile .indicateurs {
+.mobile .indicators {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.mobile .indicateurs > div {
+.mobile .indicators > div {
     padding: 12px 14px;
 }
 
-.mobile .indicateurs > div:nth-child(3) {
+.mobile .indicators > div:nth-child(3) {
     border-left: 0;
 }
 
-.mobile .indicateurs > div:nth-child(n + 3) {
-    border-top: 1px solid var(--trait);
+.mobile .indicators > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
 }
 
-.mobile .indicateurs dd {
+.mobile .indicators dd {
     font-size: 22px;
 }
 
-.mobile .journal li {
+.mobile .logbook li {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
 }
 
-.mobile .journal-niveaux li {
+.mobile .logbook-levels li {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 12px;
 }
 
-.mobile .journal-niveaux .message {
+.mobile .logbook-levels .message {
     grid-column: 1 / -1;
 }
 
-.mobile .ajout-journal {
+.mobile .log-form {
     flex-direction: column;
     align-items: stretch;
 }
 
-.mobile .ajout-journal select {
+.mobile .log-form select {
     width: 100%;
 }
 
-.mobile .filtres {
+.mobile .filters {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
     padding: 16px;
 }
 
-.mobile .champ-large {
+.mobile .field-wide {
     flex: none;
 }
 
-.mobile .champ-case {
+.mobile .field-checkbox {
     padding-bottom: 0;
 }
 
-.mobile .champ-case label {
+.mobile .field-checkbox label {
     flex-grow: 1;
     padding: 10px 0;
     font-size: 15px;
 }
 
-.mobile .filtres .bouton {
+.mobile .filters .button {
     width: 100%;
 }
 
@@ -290,30 +290,30 @@
     margin: 0;
 }
 
-.mobile .tableau,
-.mobile .tableau tbody,
-.mobile .tableau tr {
+.mobile .table,
+.mobile .table tbody,
+.mobile .table tr {
     display: block;
 }
 
-.mobile .tableau thead {
+.mobile .table thead {
     display: none;
 }
 
-.mobile .tableau tr {
+.mobile .table tr {
     padding: 10px 18px;
-    border-bottom: 1px solid var(--trait);
+    border-bottom: 1px solid var(--line);
 }
 
-.mobile .tableau tbody tr:last-child {
+.mobile .table tbody tr:last-child {
     border-bottom: 0;
 }
 
-.mobile .tableau tbody tr:hover {
+.mobile .table tbody tr:hover {
     background-color: transparent;
 }
 
-.mobile .tableau td {
+.mobile .table td {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -322,31 +322,31 @@
     text-align: right;
 }
 
-.mobile .tableau td::before {
+.mobile .table td::before {
     content: attr(data-label);
     flex: none;
     margin-right: auto;
-    font-family: var(--police);
+    font-family: var(--font);
     font-size: 12.5px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
     text-align: left;
 }
 
-.mobile .tableau a,
-.mobile .tableau .lien-bouton {
+.mobile .table a,
+.mobile .table .link-button {
     padding: 10px 0;
 }
 
-.mobile .tableau .avancement {
+.mobile .table .progress {
     flex: 0 1 160px;
 }
 
-.mobile .tableau-tri thead {
+.mobile .table-sort thead {
     display: block;
-    border-bottom: 1px solid var(--trait-fort);
+    border-bottom: 1px solid var(--line-strong);
 }
 
-.mobile .tableau-tri thead tr {
+.mobile .table-sort thead tr {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
@@ -354,29 +354,29 @@
     border-bottom: 0;
 }
 
-.mobile .tableau-tri thead tr::before {
+.mobile .table-sort thead tr::before {
     content: attr(data-label);
     width: 100%;
     font-size: 12.5px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
 }
 
-.mobile .tableau-tri th {
+.mobile .table-sort th {
     display: none;
     padding: 0;
     border-bottom: 0;
 }
 
-.mobile .tableau-tri th:has(.triable) {
+.mobile .table-sort th:has(.sortable) {
     display: block;
 }
 
-.mobile .triable {
+.mobile .sortable {
     min-height: 44px;
     padding: 0 12px;
-    border: 1px solid var(--trait);
+    border: 1px solid var(--line);
     border-radius: 2px;
-    background-color: var(--blanc);
+    background-color: var(--white);
     font-size: 13.5px;
 }
 
@@ -395,64 +395,64 @@
     line-height: 42px;
 }
 
-.mobile .perdu {
+.mobile .lost {
     gap: 20px;
     padding: 28px 22px;
 }
 
-.mobile .perdu-image {
+.mobile .lost-image {
     order: -1;
     max-width: 200px;
 }
 
-.mobile .perdu-code {
+.mobile .lost-code {
     font-size: 72px;
 }
 
-.mobile .perdu h2 {
+.mobile .lost h2 {
     font-size: 22px;
 }
 
-.mobile .connexion {
+.mobile .login {
     padding: 24px 16px 16px;
 }
 
-.mobile .carte-connexion {
+.mobile .login-card {
     padding: 24px 20px;
 }
 
-.mobile .pied {
+.mobile .footer {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
     margin-top: 32px;
 }
 
-.mobile .reglages {
+.mobile .settings {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: 28px;
 }
 
-.mobile .reglages > span {
+.mobile .settings > span {
     width: 100%;
 }
 
-.mobile .pied .lien-bouton {
+.mobile .footer .link-button {
     min-width: 44px;
     min-height: 44px;
     padding: 0 8px;
 }
 
-/* Animations réduites */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-    .pastille-accent::before {
+    .badge-accent::before {
         animation: none;
     }
 
     .mobile .menu,
-    .mobile .colonne-gauche::after {
+    .mobile .sidebar::after {
         transition: none;
     }
 }

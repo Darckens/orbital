@@ -1,4 +1,4 @@
-"""Liste des missions : critères de recherche gardés en session, tri et pagination."""
+"""Mission list: search criteria kept in the session, sorting and pagination."""
 
 from typing import Optional
 
@@ -33,7 +33,7 @@ def initial_state() -> dict:
 
 
 def current_state(request: Request) -> dict:
-    """Critères gardés en session. Une valeur inconnue revient à « tous » au lieu de faire planter la liste."""
+    """Criteria kept in the session. An unknown value falls back to "all" instead of breaking the list."""
     stored = request.session.get(session_key)
     state = initial_state()
     if isinstance(stored, dict):
@@ -54,7 +54,7 @@ def current_state(request: Request) -> dict:
 
 
 def sanitize_sort(requested: Optional[str]) -> str:
-    """Le nom de colonne vient du client : il ne part en ORDER BY que s'il est connu."""
+    """The column name comes from the client: it only reaches ORDER BY if it is known."""
     if not requested:
         return default_sort
     parts = requested.split(",")
@@ -65,15 +65,15 @@ def sanitize_sort(requested: Optional[str]) -> str:
 
 
 def toggle_sort(sort: str, column: str) -> str:
-    """Inverse le sens si la colonne est déjà celle du tri courant."""
+    """Reverse the direction if the column is already the current sort column."""
     ascending = f"{column},asc"
     return f"{column},desc" if sort == ascending else ascending
 
 
 def page_window(number: int, total_pages: int) -> list:
-    """Pages proposées : la première, la dernière et les voisines de la page courante.
+    """Pages offered: the first, the last and the neighbours of the current page.
 
-    None marque un trou, affiché « … », pour que la barre tienne même avec beaucoup de pages.
+    None marks a gap, displayed as "…", so the bar fits even with many pages.
     """
     shown = []
     for i in range(total_pages):

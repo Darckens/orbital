@@ -1,25 +1,25 @@
-{% extends "pages/base.html" %}
+{% extends "base.html" %}
 
 {% block content %}
-<header class="entete">
+<header class="page-header">
     <div>
         <h2>{{ t('nav.missions') }}</h2>
     </div>
     {% if can_write %}
-    <div class="actions-entete">
-        <a class="bouton bouton-rouge" href="/missions/nouvelle">{{ t('action.new') }}</a>
+    <div class="header-actions">
+        <a class="button button-red" href="/missions/new">{{ t('action.new') }}</a>
     </div>
     {% endif %}
 </header>
 
-<form class="filtres" id="filtres" method="post" action="/missions/filtrer">
-    <div class="champ champ-large">
+<form class="filters" id="filters" method="post" action="/missions/filter">
+    <div class="field field-wide">
         <label for="q">{{ t('action.search') }}</label>
         <input type="search" id="q" name="q" value="{{ state.query or '' }}"
                placeholder="{{ t('filter.placeholder') }}">
     </div>
 
-    <div class="champ">
+    <div class="field">
         <label for="status">{{ t('mission.status') }}</label>
         <select id="status" name="status">
             <option value="">{{ t('filter.allMasculine') }}</option>
@@ -29,7 +29,7 @@
         </select>
     </div>
 
-    <div class="champ">
+    <div class="field">
         <label for="destination">{{ t('mission.destination') }}</label>
         <select id="destination" name="destination">
             <option value="">{{ t('filter.allFeminine') }}</option>
@@ -39,7 +39,7 @@
         </select>
     </div>
 
-    <div class="champ">
+    <div class="field">
         <label for="agency">{{ t('mission.agency') }}</label>
         <select id="agency" name="agency">
             <option value="">{{ t('filter.allFeminine') }}</option>
@@ -49,55 +49,55 @@
         </select>
     </div>
 
-    <div class="champ champ-case">
+    <div class="field field-checkbox">
         <input type="checkbox" id="crewed" name="crewed" value="true"{% if state.crewed %} checked{% endif %}>
         <label for="crewed">{{ t('filter.crewed') }}</label>
     </div>
 
-    <div class="champ champ-case">
-        <button class="bouton" type="submit">{{ t('action.search') }}</button>
+    <div class="field field-checkbox">
+        <button class="button" type="submit">{{ t('action.search') }}</button>
     </div>
 </form>
 
-<form id="raz" method="post" action="/missions/reinitialiser" hidden></form>
+<form id="reset" method="post" action="/missions/reset" hidden></form>
 
-<div class="bloc bloc-seul">
-    <div class="tete-bloc">
+<div class="panel panel-single">
+    <div class="panel-head">
         <h3>{{ t('list.results', n=total) }}</h3>
         {% if filters_active %}
-        <button type="submit" form="raz" class="lien-bouton lien-encre">{{ t('list.activeFilters') }} - {{ t('action.reset') }}</button>
+        <button type="submit" form="reset" class="link-button link-ink">{{ t('list.activeFilters') }} - {{ t('action.reset') }}</button>
         {% endif %}
     </div>
 
     {% if missions %}
-    <div class="cadre-tableau">
-        <table class="tableau tableau-tri">
+    <div class="table-frame">
+        <table class="table table-sort">
             <thead>
                 <tr data-label="{{ t('list.sortBy') }}">
                     <th>
-                        <button form="filtres" type="submit" name="sort" value="{{ toggles.code }}"
-                                class="triable{% if sort.startswith('code,') %} triable-actif{% endif %}">{{ t('mission.code') }}</button>
+                        <button form="filters" type="submit" name="sort" value="{{ toggles.code }}"
+                                class="sortable{% if sort.startswith('code,') %} sortable-active{% endif %}">{{ t('mission.code') }}</button>
                     </th>
                     <th>
-                        <button form="filtres" type="submit" name="sort" value="{{ toggles.name }}"
-                                class="triable{% if sort.startswith('name,') %} triable-actif{% endif %}">{{ t('mission.name') }}</button>
+                        <button form="filters" type="submit" name="sort" value="{{ toggles.name }}"
+                                class="sortable{% if sort.startswith('name,') %} sortable-active{% endif %}">{{ t('mission.name') }}</button>
                     </th>
                     <th>{{ t('mission.agency') }}</th>
                     <th>
-                        <button form="filtres" type="submit" name="sort" value="{{ toggles.status }}"
-                                class="triable{% if sort.startswith('status,') %} triable-actif{% endif %}">{{ t('mission.status') }}</button>
+                        <button form="filters" type="submit" name="sort" value="{{ toggles.status }}"
+                                class="sortable{% if sort.startswith('status,') %} sortable-active{% endif %}">{{ t('mission.status') }}</button>
                     </th>
-                    <th class="secondaire">{{ t('mission.destination') }}</th>
+                    <th class="secondary">{{ t('mission.destination') }}</th>
                     <th>
-                        <button form="filtres" type="submit" name="sort" value="{{ toggles.launch_date }}"
-                                class="triable{% if sort.startswith('launch_date,') %} triable-actif{% endif %}">{{ t('mission.launchDate') }}</button>
+                        <button form="filters" type="submit" name="sort" value="{{ toggles.launch_date }}"
+                                class="sortable{% if sort.startswith('launch_date,') %} sortable-active{% endif %}">{{ t('mission.launchDate') }}</button>
                     </th>
-                    <th class="nombre secondaire">{{ t('mission.crew') }}</th>
-                    <th class="nombre">
-                        <button form="filtres" type="submit" name="sort" value="{{ toggles.budget_millions }}"
-                                class="triable{% if sort.startswith('budget_millions,') %} triable-actif{% endif %}">{{ t('mission.budget') }} (M&euro;)</button>
+                    <th class="number secondary">{{ t('mission.crew') }}</th>
+                    <th class="number">
+                        <button form="filters" type="submit" name="sort" value="{{ toggles.budget_millions }}"
+                                class="sortable{% if sort.startswith('budget_millions,') %} sortable-active{% endif %}">{{ t('mission.budget') }} (M&euro;)</button>
                     </th>
-                    <th class="secondaire">{{ t('mission.progress') }}</th>
+                    <th class="secondary">{{ t('mission.progress') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -107,14 +107,14 @@
                     <td data-label="{{ t('mission.name') }}"><a href="/missions/{{ mission.id }}">{{ mission.name }}</a></td>
                     <td data-label="{{ t('mission.agency') }}">{{ mission.agency.code }}</td>
                     <td data-label="{{ t('mission.status') }}">
-                        <span class="pastille pastille-{{ mission.status.tone }}">{{ label(mission.status) }}</span>
+                        <span class="badge badge-{{ mission.status.tone }}">{{ label(mission.status) }}</span>
                     </td>
-                    <td data-label="{{ t('mission.destination') }}" class="discret secondaire">{{ label(mission.destination) }}</td>
+                    <td data-label="{{ t('mission.destination') }}" class="subtle secondary">{{ label(mission.destination) }}</td>
                     <td data-label="{{ t('mission.launchDate') }}">{{ mission.launch_date | short_date }}</td>
-                    <td data-label="{{ t('mission.crew') }}" class="nombre secondaire">{{ mission.crew_size if mission.crew_size > 0 else "-" }}</td>
-                    <td data-label="{{ t('mission.budget') }} (M&euro;)" class="nombre">{{ mission.budget_millions | money }}</td>
-                    <td data-label="{{ t('mission.progress') }}" class="secondaire">
-                        <span class="avancement">
+                    <td data-label="{{ t('mission.crew') }}" class="number secondary">{{ mission.crew_size if mission.crew_size > 0 else "-" }}</td>
+                    <td data-label="{{ t('mission.budget') }} (M&euro;)" class="number">{{ mission.budget_millions | money }}</td>
+                    <td data-label="{{ t('mission.progress') }}" class="secondary">
+                        <span class="progress">
                             <span style="width: {{ mission.progress_percent }}%"></span>
                         </span>
                     </td>
@@ -124,9 +124,9 @@
         </table>
     </div>
     {% else %}
-    <div class="vide">
+    <div class="empty">
         <p>{{ t('list.empty') }}</p>
-        <button type="submit" form="raz" class="bouton bouton-clair">{{ t('action.reset') }}</button>
+        <button type="submit" form="reset" class="button button-light">{{ t('action.reset') }}</button>
     </div>
     {% endif %}
 
@@ -134,19 +134,19 @@
     <div class="pagination">
         <span>{{ t('list.page', n=number + 1, total=total_pages) }}</span>
         <span class="pages">
-            <button form="filtres" type="submit" name="page" value="{{ number - 1 }}"{% if number == 0 %} disabled{% endif %}>{{ t('list.previous') }}</button>
+            <button form="filters" type="submit" name="page" value="{{ number - 1 }}"{% if number == 0 %} disabled{% endif %}>{{ t('list.previous') }}</button>
 
             {% for i in page_numbers %}
             {% if i is none %}
-            <span class="trou">&hellip;</span>
+            <span class="gap">&hellip;</span>
             {% elif i == number %}
             <span class="on">{{ i + 1 }}</span>
             {% else %}
-            <button form="filtres" type="submit" name="page" value="{{ i }}">{{ i + 1 }}</button>
+            <button form="filters" type="submit" name="page" value="{{ i }}">{{ i + 1 }}</button>
             {% endif %}
             {% endfor %}
 
-            <button form="filtres" type="submit" name="page" value="{{ number + 1 }}"{% if number + 1 >= total_pages %} disabled{% endif %}>{{ t('list.next') }}</button>
+            <button form="filters" type="submit" name="page" value="{{ number + 1 }}"{% if number + 1 >= total_pages %} disabled{% endif %}>{{ t('list.next') }}</button>
         </span>
     </div>
     {% endif %}

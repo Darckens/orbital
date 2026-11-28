@@ -1,4 +1,4 @@
-"""Session de l'utilisateur : connexion, déconnexion et choix de la langue."""
+"""User session: sign in, sign out and language choice."""
 
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -19,8 +19,8 @@ def login_page(request: Request):
         request=request,
         name="pages/login.html",
         context={
-            "failed": "erreur" in request.query_params,
-            "logged_out": "deconnecte" in request.query_params,
+            "failed": "error" in request.query_params,
+            "logged_out": "logged_out" in request.query_params,
         },
     )
 
@@ -34,7 +34,7 @@ def login(
 ):
     account = session.exec(select(Account).where(Account.username == username)).first()
     if account is None or not account.enabled or not verify_password(password, account.password_hash):
-        return RedirectResponse(url="/login?erreur", status_code=303)
+        return RedirectResponse(url="/login?error", status_code=303)
 
     request.session["user"] = {
         "username": account.username,
@@ -43,21 +43,21 @@ def login(
     return RedirectResponse(url=request.session.pop("next", None) or "/", status_code=303)
 
 
-@router.post("/deconnexion")
+@router.post("/logout")
 def logout(request: Request):
-    """Ferme la session mais garde la langue choisie."""
+    """Close the session but keep the chosen language."""
     lang = request.session.get("lang")
     request.session.clear()
     if lang:
         request.session["lang"] = lang
-    return RedirectResponse(url="/login?deconnecte", status_code=303)
+    return RedirectResponse(url="/login?logged_out", status_code=303)
 
 
-@router.post("/langue")
+@router.post("/language")
 def change_language(request: Request, lang: str = Form(default="fr"), back: str = Form(default="/")):
-    """Bouton de langue : change la langue puis renvoie sur la page d'où l'on vient.
+    """Language button: change the language, then go back to the previous page.
 
-    L'adresse de retour vient du navigateur : seul un chemin interne au site est accepté.
+    The return address comes from the browser: only a path inside the site is accepted.
     """
     if lang in messages:
         request.session["lang"] = lang

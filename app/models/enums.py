@@ -1,4 +1,4 @@
-"""Énumérations métier : statuts de mission, destinations, niveaux du journal et rôles."""
+"""Business enums: mission statuses, destinations, logbook levels and roles."""
 
 from enum import Enum
 
@@ -26,6 +26,7 @@ class MissionStatus(str, Enum):
         return target in status_transitions[self]
 
 
+# French labels, also written into logbook entries (stored in French).
 status_labels = {
     MissionStatus.DRAFT: "Brouillon",
     MissionStatus.PLANNED: "Planifiée",
@@ -50,7 +51,7 @@ status_progress = {
     MissionStatus.ABORTED: 100,
 }
 
-# Transitions autorisées d'un statut vers un autre.
+# Allowed transitions from one status to another.
 status_transitions = {
     MissionStatus.DRAFT: {MissionStatus.PLANNED, MissionStatus.ABORTED},
     MissionStatus.PLANNED: {MissionStatus.LAUNCHED, MissionStatus.ABORTED},

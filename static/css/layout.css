@@ -1,36 +1,36 @@
-/* Barre latérale */
-.colonne-gauche hr {
+/* Sidebar */
+.sidebar hr {
     margin: 0;
     border: none;
-    border-top: 1px solid var(--barre-trait);
+    border-top: 1px solid var(--sidebar-line);
 }
 
-.colonne-gauche ul {
+.sidebar ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
-.titre {
+.title {
     padding: 0 22px 22px;
 }
 
-.titre h1 {
+.title h1 {
     font-size: 27px;
     letter-spacing: .14em;
     line-height: 1;
-    color: var(--blanc);
+    color: var(--white);
 }
 
-.titre h1 a {
-    color: var(--blanc);
+.title h1 a {
+    color: var(--white);
     text-decoration: none;
 }
 
-.titre p {
+.title p {
     margin: 7px 0 0;
     font-size: 12.5px;
-    color: var(--barre-discret);
+    color: var(--sidebar-subtle);
 }
 
 .menu {
@@ -40,7 +40,7 @@
     flex-grow: 1;
 }
 
-.bouton-menu {
+.menu-button {
     display: none;
     align-items: center;
     justify-content: center;
@@ -50,82 +50,82 @@
     border: 0;
     border-radius: 2px;
     background: none;
-    color: var(--blanc);
+    color: var(--white);
     cursor: pointer;
 }
 
-.icone-menu,
-.icone-menu::before,
-.icone-menu::after {
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
     display: block;
     width: 22px;
     height: 2px;
     background-color: currentColor;
 }
 
-.icone-menu {
+.menu-icon {
     position: relative;
 }
 
-.icone-menu::before,
-.icone-menu::after {
+.menu-icon::before,
+.menu-icon::after {
     content: "";
     position: absolute;
     left: 0;
 }
 
-.icone-menu::before {
+.menu-icon::before {
     top: -7px;
 }
 
-.icone-menu::after {
+.menu-icon::after {
     top: 7px;
 }
 
-.ouvert .icone-menu {
+.open .menu-icon {
     background-color: transparent;
 }
 
-.ouvert .icone-menu::before {
+.open .menu-icon::before {
     top: 0;
     transform: rotate(45deg);
 }
 
-.ouvert .icone-menu::after {
+.open .menu-icon::after {
     top: 0;
     transform: rotate(-45deg);
 }
 
-.sommaire {
+.summary {
     padding: 14px 0;
 }
 
-.sommaire a {
+.summary a {
     display: flex;
     align-items: baseline;
     gap: 12px;
     padding: 9px 22px;
     border-left: 3px solid transparent;
     font-size: 14.5px;
-    color: var(--barre-lien);
+    color: var(--sidebar-link);
     text-decoration: none;
 }
 
-.sommaire a:hover {
-    background-color: var(--barre-survol);
-    color: var(--blanc);
+.summary a:hover {
+    background-color: var(--sidebar-hover);
+    color: var(--white);
 }
 
-.sommaire .actif {
-    background-color: var(--barre-actif);
-    border-left-color: var(--rouge);
+.summary .active {
+    background-color: var(--sidebar-active);
+    border-left-color: var(--red);
     font-weight: 500;
-    color: var(--blanc);
+    color: var(--white);
 }
 
 .bot {
     font-size: 12.5px;
-    color: var(--barre-discret);
+    color: var(--sidebar-subtle);
 }
 
 .bot dl {
@@ -136,59 +136,59 @@
 }
 
 .bot dt {
-    color: var(--barre-etiquette);
+    color: var(--sidebar-label);
 }
 
 .bot dd {
     margin: 0;
     text-align: right;
-    color: var(--barre-valeur);
+    color: var(--sidebar-value);
 }
 
-.etat-flotte {
+.fleet-status {
     padding: 16px 22px 0;
 }
 
 .bot a {
-    color: var(--barre-discret);
+    color: var(--sidebar-subtle);
 }
 
-.utilisateur {
-    color: var(--barre-valeur);
+.user {
+    color: var(--sidebar-value);
 }
 
-/* En-tête de page */
-.entete {
+/* Page header */
+.page-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
     padding-bottom: 14px;
-    border-bottom: 2px solid var(--encre);
+    border-bottom: 2px solid var(--ink);
 }
 
-.entete h2 {
+.page-header h2 {
     font-size: 34px;
     line-height: 1.1;
 }
 
-.entete p {
+.page-header p {
     margin: 6px 0 0;
     max-width: 52ch;
     font-size: 14px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
 }
 
-.actions-entete {
+.header-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     align-items: center;
 }
 
-/* Pied de page */
-.pied {
+/* Footer */
+.footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -196,16 +196,16 @@
     flex-wrap: wrap;
     margin-top: 40px;
     padding-top: 14px;
-    border-top: 1px solid var(--trait);
+    border-top: 1px solid var(--line);
     font-size: 12.5px;
-    color: var(--texte-pale);
+    color: var(--text-pale);
 }
 
 .credit span {
     display: block;
 }
 
-.langue {
+.language {
     display: block;
     text-align: right;
 }

@@ -1,4 +1,4 @@
-"""API JSON des missions : liste, fiche, création, modification, statut, journal et suppression."""
+"""Missions JSON API: list, detail, create, update, status, logbook and delete."""
 
 from datetime import date, datetime, timedelta
 from typing import Optional
@@ -17,7 +17,7 @@ router = APIRouter(prefix="/api/missions", tags=["missions"])
 def load_mission(mission_id: int, session: Session) -> Mission:
     mission = session.get(Mission, mission_id) if mission_id <= max_id else None
     if mission is None:
-        raise HTTPException(status_code=404, detail="Mission introuvable")
+        raise HTTPException(status_code=404, detail="Mission not found")
     return mission
 
 
@@ -65,9 +65,9 @@ def get_mission(mission_id: int, session: Session = Depends(get_session)):
 def create_mission(data: MissionCreate, session: Session = Depends(get_session),
                    user: dict = Depends(require_operator)):
     if session.get(Agency, data.agency_id) is None:
-        raise HTTPException(status_code=422, detail="Agence inexistante")
+        raise HTTPException(status_code=422, detail="Agency does not exist")
     if session.exec(select(Mission).where(func.upper(Mission.code) == data.code)).first():
-        raise HTTPException(status_code=409, detail="Ce code de mission existe déjà")
+        raise HTTPException(status_code=409, detail="This mission code already exists")
 
     mission = Mission(**data.model_dump(), created_by=user["username"], updated_by=user["username"])
     session.add(mission)
@@ -101,7 +101,7 @@ def change_status(mission_id: int, data: StatusChange, session: Session = Depend
     if not mission.status.can_transition_to(data.target):
         raise HTTPException(
             status_code=409,
-            detail=f"Transition {mission.status.value} vers {data.target.value} interdite",
+            detail=f"Transition from {mission.status.value} to {data.target.value} is not allowed",
         )
     level = LogLevel.CRITICAL if data.target == MissionStatus.ABORTED else LogLevel.INFO
     session.add(LaunchLog(mission_id=mission.id, level=level, author=user["username"],

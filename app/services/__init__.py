@@ -1,1 +1,1 @@
-"""Logique métier partagée par les pages : agences, recherche et gestion des missions."""
+"""Business logic shared by the pages: agencies, search and mission management."""

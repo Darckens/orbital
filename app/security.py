@@ -1,4 +1,4 @@
-"""Mots de passe (bcrypt) et contrôle des rôles de l'utilisateur connecté."""
+"""Passwords (bcrypt) and role checks for the signed-in user."""
 
 import bcrypt
 from fastapi import HTTPException, Request
@@ -9,7 +9,7 @@ def hash_password(plain: str) -> str:
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    """bcrypt ne lit que 72 octets et lève une erreur au-delà : la connexion est alors simplement refusée."""
+    """bcrypt only reads 72 bytes and raises an error beyond: the sign-in is then simply refused."""
     try:
         return bcrypt.checkpw(plain.encode(), hashed.encode())
     except ValueError:
@@ -26,7 +26,7 @@ def has_role(user: dict | None, *roles: str) -> bool:
 
 
 def require_role(request: Request, *roles: str) -> dict:
-    """Visiteur anonyme : renvoi vers la connexion. Rôle insuffisant : accès refusé."""
+    """Anonymous visitor: redirect to sign in. Insufficient role: access denied."""
     user = current_user(request)
     if user is None:
         raise HTTPException(status_code=401)
@@ -36,10 +36,10 @@ def require_role(request: Request, *roles: str) -> dict:
 
 
 def require_operator(request: Request) -> dict:
-    """Dépendance de l'API : écriture réservée aux rôles Opérateur et Administrateur."""
+    """API dependency: writing is reserved for the Operator and Administrator roles."""
     return require_role(request, "OPERATOR", "ADMIN")
 
 
 def require_admin(request: Request) -> dict:
-    """Dépendance de l'API : suppressions et liste des comptes réservées à l'Administrateur."""
+    """API dependency: deleting and listing accounts are reserved for the Administrator."""
     return require_role(request, "ADMIN")

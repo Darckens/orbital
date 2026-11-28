@@ -1,4 +1,4 @@
-"""Missions : chargement, formulaire, validation, changements de statut et journal de bord."""
+"""Missions: loading, form, validation, status changes and logbook."""
 
 import re
 from datetime import date, datetime
@@ -21,9 +21,9 @@ form_fields = [
 
 
 def parse_id(text: str) -> int | None:
-    """Identifiant envoyé par un formulaire : un entier positif de taille raisonnable, sinon None.
+    """Id sent by a form: a positive integer of reasonable size, otherwise None.
 
-    isdigit() accepte « ² » que int() refuse : isdecimal() ne garde que de vrais chiffres.
+    isdigit() accepts "²", which int() refuses: isdecimal() only keeps real digits.
     """
     if not text.isdecimal() or len(text) > 18:
         return None
@@ -42,9 +42,9 @@ def add_log(session: Session, mission: Mission, level: LogLevel, message: str, a
 
 
 def transition(session: Session, mission: Mission, target: MissionStatus, t, author: str) -> Optional[str]:
-    """Applique le changement de statut, ou renvoie le message de refus traduit.
+    """Apply the status change, or return the translated refusal message.
 
-    La ligne écrite dans le journal reste en français : c'est une donnée de la base.
+    The line written to the logbook stays in French: it is database content.
     """
     current = mission.status
     if not current.can_transition_to(target):
@@ -107,7 +107,7 @@ def read_form(
 
 
 def validate_form(form: dict, session: Session, t) -> tuple[dict, dict]:
-    """Contrôle chaque champ et renvoie (valeurs converties, erreurs par champ)."""
+    """Check every field and return (converted values, errors per field)."""
     errors: dict[str, list[str]] = {}
     values: dict = {}
 

@@ -1,4 +1,4 @@
-"""Tables de la base : agences, missions, journal de bord et comptes."""
+"""Database tables: agencies, missions, logbook and accounts."""
 
 from datetime import date, datetime
 from decimal import Decimal
@@ -8,7 +8,7 @@ from sqlmodel import Field, Relationship, SQLModel
 
 from .enums import Destination, LogLevel, MissionStatus, Role, status_progress
 
-# Plus grand entier que SQLite sait stocker : au-delà, aucun identifiant ne peut exister.
+# Largest integer SQLite can store: no id can exist beyond it.
 max_id = 2**63 - 1
 
 

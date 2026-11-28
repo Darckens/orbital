@@ -17,31 +17,31 @@
     <script src="/static/js/app.js"></script>
 </head>
 <body>
-    <main class="connexion">
-        <div class="carte-connexion">
-            <h1 class="marque-connexion">ORBITAL</h1>
-            <p class="discret sous-titre-connexion">{{ t('app.tagline') }}</p>
+    <main class="login">
+        <div class="login-card">
+            <h1 class="login-brand">ORBITAL</h1>
+            <p class="subtle login-subtitle">{{ t('app.tagline') }}</p>
 
             {% if failed %}
-            <div class="avis avis-erreur">{{ t('login.error') }}</div>
+            <div class="notice notice-error">{{ t('login.error') }}</div>
             {% endif %}
             {% if logged_out %}
-            <div class="avis">{{ t('login.loggedOut') }}</div>
+            <div class="notice">{{ t('login.loggedOut') }}</div>
             {% endif %}
 
-            <form method="post" action="/login" class="empile formulaire-connexion">
-                <div class="champ">
+            <form method="post" action="/login" class="stacked login-form">
+                <div class="field">
                     <label for="username">{{ t('login.username') }}</label>
                     <input type="text" id="username" name="username" autocomplete="username" autofocus required>
                 </div>
-                <div class="champ">
+                <div class="field">
                     <label for="password">{{ t('login.password') }}</label>
                     <input type="password" id="password" name="password" autocomplete="current-password" required>
                 </div>
-                <button type="submit" class="bouton bouton-rouge bouton-large">{{ t('login.submit') }}</button>
+                <button type="submit" class="button button-red button-wide">{{ t('login.submit') }}</button>
             </form>
 
-            <div class="comptes-demo">
+            <div class="demo-accounts">
                 <span>{{ t('login.hint') }}</span>
                 <table>
                     <tr><td>admin / admin123</td><td>{{ t('Role.ADMIN') }}</td></tr>
@@ -50,12 +50,12 @@
                 </table>
             </div>
 
-            <p class="retour-connexion">
+            <p class="login-back">
                 <a href="/">{{ t('login.back') }}</a>
             </p>
         </div>
 
-        {% include "pages/pied.html" %}
+        {% include "footer.html" %}
     </main>
 </body>
 </html>

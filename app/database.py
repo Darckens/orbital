@@ -1,8 +1,8 @@
-"""Connexion à la base SQLite."""
+"""Connection to the SQLite database."""
 
 from sqlmodel import Session, SQLModel, create_engine
 
-from . import models  # noqa: F401 (enregistre les tables dans SQLModel.metadata avant create_all)
+from . import models  # noqa: F401 (registers the tables in SQLModel.metadata before create_all)
 from .config import data_dir, database_url
 
 data_dir.mkdir(exist_ok=True)

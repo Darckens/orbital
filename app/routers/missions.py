@@ -1,4 +1,4 @@
-"""Pages des missions : liste, fiche, création, édition, statut, journal et suppression."""
+"""Mission pages: list, detail, create, edit, status, logbook and delete."""
 
 from math import ceil
 
@@ -42,7 +42,7 @@ router = APIRouter(tags=["pages"])
 def render_form(request: Request, session: Session, form: dict, errors: dict):
     return templates.TemplateResponse(
         request=request,
-        name="pages/formulaire.html",
+        name="pages/mission_form.html",
         context={
             "active_nav": "missions",
             "page_title": "action.new" if form["id"] is None else "form.editTitle",
@@ -92,7 +92,7 @@ def mission_list(request: Request, session: Session = Depends(get_session)):
     )
 
 
-@router.post("/missions/filtrer")
+@router.post("/missions/filter")
 def apply_filters(
     request: Request,
     q: str = Form(default=""),
@@ -103,10 +103,10 @@ def apply_filters(
     sort: str = Form(default=""),
     page: str = Form(default=""),
 ):
-    """Entrée unique des critères : recherche, tri et pagination.
+    """Single entry point for the criteria: search, sorting and pagination.
 
-    L'état est rangé en session puis le navigateur est redirigé, ce qui garde
-    l'adresse propre et rend le rafraîchissement sans effet.
+    The state is stored in the session, then the browser is redirected: the
+    address stays clean and reloading the page has no side effect.
     """
     state = current_state(request)
 
@@ -122,19 +122,19 @@ def apply_filters(
     return RedirectResponse(url="/missions", status_code=303)
 
 
-@router.post("/missions/reinitialiser")
+@router.post("/missions/reset")
 def reset_filters(request: Request):
     request.session.pop(session_key, None)
     return RedirectResponse(url="/missions", status_code=303)
 
 
-@router.get("/missions/nouvelle", response_class=HTMLResponse)
+@router.get("/missions/new", response_class=HTMLResponse)
 def new_mission_form(request: Request, session: Session = Depends(get_session)):
     require_role(request, "OPERATOR", "ADMIN")
     return render_form(request, session, empty_form(), {})
 
 
-@router.post("/missions/nouvelle")
+@router.post("/missions/new")
 def create_mission(
     request: Request,
     form: dict = Depends(read_form),
@@ -195,14 +195,14 @@ def mission_detail(mission_id: int, request: Request, session: Session = Depends
     )
 
 
-@router.get("/missions/{mission_id:int}/editer", response_class=HTMLResponse)
+@router.get("/missions/{mission_id:int}/edit", response_class=HTMLResponse)
 def edit_mission_form(mission_id: int, request: Request, session: Session = Depends(get_session)):
     require_role(request, "OPERATOR", "ADMIN")
     mission = load_mission(mission_id, session, translator(request))
     return render_form(request, session, form_from_mission(mission), {})
 
 
-@router.post("/missions/{mission_id:int}/editer")
+@router.post("/missions/{mission_id:int}/edit")
 def edit_mission(
     mission_id: int,
     request: Request,
@@ -224,7 +224,7 @@ def edit_mission(
     if errors:
         return render_form(request, session, form, errors)
 
-    # La révision n'augmente que si un champ a vraiment changé : on compare avant et après.
+    # The revision only goes up if a field really changed: compare before and after.
     before = [getattr(mission, field) for field in form_fields]
 
     mission.code = values["code"]
@@ -246,7 +246,7 @@ def edit_mission(
     return RedirectResponse(url=f"/missions/{mission.id}", status_code=303)
 
 
-@router.post("/missions/{mission_id:int}/statut")
+@router.post("/missions/{mission_id:int}/status")
 def change_status(
     mission_id: int,
     request: Request,
@@ -273,7 +273,7 @@ def change_status(
     return RedirectResponse(url=f"/missions/{mission.id}", status_code=303)
 
 
-@router.post("/missions/{mission_id:int}/journal")
+@router.post("/missions/{mission_id:int}/logbook")
 def add_log_entry(
     mission_id: int,
     request: Request,
@@ -281,7 +281,7 @@ def add_log_entry(
     message: str = Form(default=""),
     session: Session = Depends(get_session),
 ):
-    """Entrée ajoutée à la main : elle ne compte pas comme une modification de la mission."""
+    """Entry added by hand: it does not count as a change to the mission."""
     user = require_role(request, "OPERATOR", "ADMIN")
     t = translator(request)
     mission = load_mission(mission_id, session, t)
@@ -302,7 +302,7 @@ def add_log_entry(
     return RedirectResponse(url=f"/missions/{mission.id}", status_code=303)
 
 
-@router.post("/missions/{mission_id:int}/supprimer")
+@router.post("/missions/{mission_id:int}/delete")
 def delete_mission(mission_id: int, request: Request, session: Session = Depends(get_session)):
     require_role(request, "ADMIN")
     t = translator(request)

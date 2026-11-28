@@ -1,7 +1,7 @@
-{% extends "pages/base.html" %}
+{% extends "base.html" %}
 
 {% block content %}
-<header class="entete">
+<header class="page-header">
     <div>
         <h2>{{ mission.name }}</h2>
         <p>
@@ -9,29 +9,29 @@
             <span>{{ mission.agency.name }}</span>
         </p>
     </div>
-    <div class="actions-entete">
-        <a class="bouton bouton-clair" href="/missions">{{ t('action.back') }}</a>
+    <div class="header-actions">
+        <a class="button button-light" href="/missions">{{ t('action.back') }}</a>
         {% if can_write %}
-        <a class="bouton" href="/missions/{{ mission.id }}/editer">{{ t('action.edit') }}</a>
+        <a class="button" href="/missions/{{ mission.id }}/edit">{{ t('action.edit') }}</a>
         {% endif %}
     </div>
 </header>
 
-<div class="deux-colonnes">
-    <div class="bloc">
-        <div class="tete-bloc">
+<div class="two-columns">
+    <div class="panel">
+        <div class="panel-head">
             <h3>{{ t('mission.sheet') }}</h3>
-            <span class="pastille pastille-{{ mission.status.tone }}">{{ label(mission.status) }}</span>
+            <span class="badge badge-{{ mission.status.tone }}">{{ label(mission.status) }}</span>
         </div>
-        <div class="corps-bloc">
-            <dl class="fiche">
+        <div class="panel-body">
+            <dl class="sheet">
                 <div>
                     <dt>{{ t('mission.launchDate') }}</dt>
-                    <dd class="grand">{{ mission.launch_date | long_date }}</dd>
+                    <dd class="large">{{ mission.launch_date | long_date }}</dd>
                 </div>
                 <div>
                     <dt>{{ t('mission.countdown') }}</dt>
-                    <dd class="grand">{{ mission.days_to_launch | countdown }} {{ t('unit.d') }}</dd>
+                    <dd class="large">{{ mission.days_to_launch | countdown }} {{ t('unit.d') }}</dd>
                 </div>
                 <div>
                     <dt>{{ t('mission.destination') }}</dt>
@@ -48,57 +48,57 @@
                 <div>
                     <dt>{{ t('mission.progress') }}</dt>
                     <dd>
-                        <span class="avancement avancement-fiche">
+                        <span class="progress progress-sheet">
                             <span style="width: {{ mission.progress_percent }}%"></span>
                         </span>
                     </dd>
                 </div>
             </dl>
 
-            <p class="texte texte-mission">{{ mission.description or '' }}</p>
+            <p class="text mission-text">{{ mission.description or '' }}</p>
         </div>
     </div>
 
-    <div class="bloc">
-        <div class="tete-bloc">
+    <div class="panel">
+        <div class="panel-head">
             <h3>{{ t('mission.control') }}</h3>
         </div>
-        <div class="corps-bloc">
+        <div class="panel-body">
             {% if can_write %}
             <div>
                 {% if next_statuses %}
-                <p class="aide">{{ t('mission.transitions', status=label(mission.status)) }}</p>
-                <div class="rangee-actions">
+                <p class="hint">{{ t('mission.transitions', status=label(mission.status)) }}</p>
+                <div class="actions-row">
                     {% for target in next_statuses %}
-                    <form method="post" action="/missions/{{ mission.id }}/statut"
+                    <form method="post" action="/missions/{{ mission.id }}/status"
                           data-confirmation="{{ t('mission.confirmStatus', code=mission.code, status=label(target)) }}">
                         <input type="hidden" name="target" value="{{ target.value }}">
-                        <button type="submit" class="bouton bouton-petit{% if target.value == 'ABORTED' %} bouton-clair{% endif %}">{{ label(target) }}</button>
+                        <button type="submit" class="button button-small{% if target.value == 'ABORTED' %} button-light{% endif %}">{{ label(target) }}</button>
                     </form>
                     {% endfor %}
                 </div>
                 {% else %}
-                <p class="aide">{{ t('mission.closed') }}</p>
+                <p class="hint">{{ t('mission.closed') }}</p>
                 {% endif %}
 
                 {% if is_admin %}
-                <div class="zone-suppression">
-                    <form method="post" action="/missions/{{ mission.id }}/supprimer"
+                <div class="delete-zone">
+                    <form method="post" action="/missions/{{ mission.id }}/delete"
                           data-confirmation="{{ t('mission.confirmDelete', code=mission.code) }}">
-                        <button type="submit" class="bouton bouton-clair bouton-petit">{{ t('action.delete') }}</button>
+                        <button type="submit" class="button button-light button-small">{{ t('action.delete') }}</button>
                     </form>
-                    <p class="aide aide-suppression">{{ t('mission.adminOnly') }}</p>
+                    <p class="hint delete-hint">{{ t('mission.adminOnly') }}</p>
                 </div>
                 {% endif %}
             </div>
             {% else %}
             <div>
-                <p class="aide">{{ t('mission.signInHint') }}</p>
-                <a class="bouton bouton-clair bouton-petit" href="/login">{{ t('nav.login') }}</a>
+                <p class="hint">{{ t('mission.signInHint') }}</p>
+                <a class="button button-light button-small" href="/login">{{ t('nav.login') }}</a>
             </div>
             {% endif %}
 
-            <dl class="fiche fiche-audit">
+            <dl class="sheet sheet-audit">
                 <div>
                     <dt>{{ t('mission.created') }}</dt>
                     <dd>{{ t('mission.by', when=(mission.created_at | stamp), who=mission.created_by) }}</dd>
@@ -116,30 +116,30 @@
     </div>
 </div>
 
-<div class="bloc bloc-seul">
-    <div class="tete-bloc">
+<div class="panel panel-single">
+    <div class="panel-head">
         <h3>{{ t('mission.logbook') }}</h3>
-        <span class="discret">{{ t('mission.entries', n=(logs | length)) }}</span>
+        <span class="subtle">{{ t('mission.entries', n=(logs | length)) }}</span>
     </div>
-    <div class="corps-bloc">
+    <div class="panel-body">
         {% if logs %}
-        <ul class="journal journal-niveaux">
+        <ul class="logbook logbook-levels">
             {% for entry in logs %}
-            <li class="niveau-{{ entry.level.tone }}">
+            <li class="level-{{ entry.level.tone }}">
                 <time>{{ entry.recorded_at | stamp }}</time>
-                <span class="niveau">{{ entry.level.value }}</span>
-                <span class="message">{{ entry.message }}{% if entry.author %} <span class="auteur">{{ entry.author }}</span>{% endif %}</span>
+                <span class="level">{{ entry.level.value }}</span>
+                <span class="message">{{ entry.message }}{% if entry.author %} <span class="author">{{ entry.author }}</span>{% endif %}</span>
             </li>
             {% endfor %}
         </ul>
         {% else %}
-        <div class="vide">
+        <div class="empty">
             <p>{{ t('mission.emptyLog') }}</p>
         </div>
         {% endif %}
 
         {% if can_write %}
-        <form class="ajout-journal" method="post" action="/missions/{{ mission.id }}/journal">
+        <form class="log-form" method="post" action="/missions/{{ mission.id }}/logbook">
             <select name="level" aria-label="{{ t('log.level') }}">
                 {% for level in all_levels %}
                 <option value="{{ level.value }}">{{ level.value }}</option>
@@ -147,7 +147,7 @@
             </select>
             <input type="text" name="message" required maxlength="500"
                    aria-label="{{ t('log.message') }}" placeholder="{{ t('log.placeholder') }}">
-            <button type="submit" class="bouton bouton-petit">{{ t('log.add') }}</button>
+            <button type="submit" class="button button-small">{{ t('log.add') }}</button>
         </form>
         {% endif %}
     </div>

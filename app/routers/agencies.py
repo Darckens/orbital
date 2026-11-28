@@ -1,4 +1,4 @@
-"""Pages des agences : liste, création, édition et suppression."""
+"""Agency pages: list, create, edit and delete."""
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -22,7 +22,7 @@ from ..templating import flash, templates
 router = APIRouter(tags=["pages"])
 
 
-@router.get("/agences", response_class=HTMLResponse)
+@router.get("/agencies", response_class=HTMLResponse)
 def agencies_page(request: Request, session: Session = Depends(get_session)):
     stats = agency_statistics(session)
     top = max((row["mission_count"] for row in stats), default=0)
@@ -31,7 +31,7 @@ def agencies_page(request: Request, session: Session = Depends(get_session)):
 
     return templates.TemplateResponse(
         request=request,
-        name="pages/agences.html",
+        name="pages/agencies.html",
         context={"active_nav": "agencies", "page_title": "nav.agencies", "agency_stats": stats},
     )
 
@@ -40,7 +40,7 @@ def render_agency_form(request: Request, session: Session, form: dict, errors: d
                        agency: Agency | None = None):
     return templates.TemplateResponse(
         request=request,
-        name="pages/agence.html",
+        name="pages/agency_form.html",
         context={
             "active_nav": "agencies",
             "page_title": "agency.new" if agency is None else "agency.editTitle",
@@ -52,13 +52,13 @@ def render_agency_form(request: Request, session: Session, form: dict, errors: d
     )
 
 
-@router.get("/agences/nouvelle", response_class=HTMLResponse)
+@router.get("/agencies/new", response_class=HTMLResponse)
 def new_agency_form(request: Request, session: Session = Depends(get_session)):
     require_role(request, "OPERATOR", "ADMIN")
     return render_agency_form(request, session, agency_form(), {})
 
 
-@router.post("/agences/nouvelle")
+@router.post("/agencies/new")
 def create_agency(
     request: Request,
     form: dict = Depends(read_agency_form),
@@ -77,17 +77,17 @@ def create_agency(
     session.commit()
 
     flash(request, "toast", t("flash.agencyCreated", code=agency.code))
-    return RedirectResponse(url="/agences", status_code=303)
+    return RedirectResponse(url="/agencies", status_code=303)
 
 
-@router.get("/agences/{agency_id:int}/editer", response_class=HTMLResponse)
+@router.get("/agencies/{agency_id:int}/edit", response_class=HTMLResponse)
 def edit_agency_form(agency_id: int, request: Request, session: Session = Depends(get_session)):
     require_role(request, "OPERATOR", "ADMIN")
     agency = load_agency(agency_id, session, translator(request))
     return render_agency_form(request, session, agency_form(agency), {}, agency)
 
 
-@router.post("/agences/{agency_id:int}/editer")
+@router.post("/agencies/{agency_id:int}/edit")
 def edit_agency(
     agency_id: int,
     request: Request,
@@ -108,12 +108,12 @@ def edit_agency(
     session.commit()
 
     flash(request, "toast", t("flash.agencyUpdated", code=agency.code))
-    return RedirectResponse(url="/agences", status_code=303)
+    return RedirectResponse(url="/agencies", status_code=303)
 
 
-@router.post("/agences/{agency_id:int}/supprimer")
+@router.post("/agencies/{agency_id:int}/delete")
 def delete_agency(agency_id: int, request: Request, session: Session = Depends(get_session)):
-    """Refusée tant que des missions sont rattachées à l'agence."""
+    """Refused while missions are still linked to the agency."""
     require_role(request, "ADMIN")
     t = translator(request)
     agency = load_agency(agency_id, session, t)
@@ -121,7 +121,7 @@ def delete_agency(agency_id: int, request: Request, session: Session = Depends(g
     missions = mission_count(session, agency.id)
     if missions:
         flash(request, "error", t("agency.hasMissions", n=missions))
-        return RedirectResponse(url=f"/agences/{agency.id}/editer", status_code=303)
+        return RedirectResponse(url=f"/agencies/{agency.id}/edit", status_code=303)
 
     session.delete(agency)
     session.commit()
@@ -132,4 +132,4 @@ def delete_agency(agency_id: int, request: Request, session: Session = Depends(g
         request.session[session_key] = search
 
     flash(request, "toast", t("flash.agencyDeleted"))
-    return RedirectResponse(url="/agences", status_code=303)
+    return RedirectResponse(url="/agencies", status_code=303)

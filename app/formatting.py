@@ -1,4 +1,4 @@
-"""Filtres Jinja de mise en forme : dates, horodatages, compte à rebours et montants."""
+"""Jinja display filters: dates, timestamps, countdown and amounts."""
 
 from datetime import date, datetime, timezone
 from decimal import Decimal
@@ -25,7 +25,7 @@ def short_date(value: date | None) -> str:
 
 
 def stamp(value: datetime | None) -> str:
-    """Les horodatages sont stockés en UTC : on les affiche à l'heure locale."""
+    """Timestamps are stored in UTC and displayed in local time."""
     if value is None:
         return "-"
     if value.tzinfo is None:
@@ -41,10 +41,10 @@ def countdown(days: int) -> str:
 
 @pass_context
 def money(context, value: Decimal | None, decimals: int = 2) -> str:
-    """Montant en millions : 5 500,00 en français, 5,500.00 en anglais."""
+    """Amount in millions: "5 500,00" in French (narrow no-break space), "5,500.00" in English."""
     if value is None:
         return "-"
     text = f"{value:,.{decimals}f}"
     if context["lang"] == "en":
         return text
-    return text.replace(",", " ").replace(".", ",")  # espace fine insécable entre les milliers
+    return text.replace(",", " ").replace(".", ",")  # narrow no-break space between thousands

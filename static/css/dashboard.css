@@ -1,32 +1,32 @@
-/* Prochain tir */
-.compte-a-rebours {
+/* Next launch */
+.countdown {
     margin: 14px 0 2px;
     font-size: 66px;
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--blanc);
+    color: var(--white);
 }
 
-.unite {
+.unit {
     margin-left: 6px;
     font-size: 22px;
     letter-spacing: 0;
-    color: var(--sombre-doux);
+    color: var(--dark-soft);
 }
 
-.nom-mission {
+.mission-name {
     position: relative;
     z-index: 1;
     margin: 12px 0 4px;
-    font-family: var(--police-titre);
+    font-family: var(--font-title);
     font-size: 25px;
     font-weight: 600;
 }
 
-.nom-mission a {
-    color: var(--blanc);
-    text-decoration-color: var(--sombre-souligne);
+.mission-name a {
+    color: var(--white);
+    text-decoration-color: var(--dark-underline);
 }
 
 .details {
@@ -34,40 +34,40 @@
     z-index: 1;
     margin: 0;
     font-size: 13.5px;
-    color: var(--sombre-doux);
+    color: var(--dark-soft);
 }
 
-.vide-tir {
+.empty-launch {
     font-size: 15px;
-    color: var(--sombre-doux);
+    color: var(--dark-soft);
 }
 
-/* Indicateurs */
-.indicateurs {
+/* Indicators */
+.indicators {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 24px 0 0;
-    background-color: var(--blanc);
-    border: 1px solid var(--trait);
+    background-color: var(--white);
+    border: 1px solid var(--line);
     border-radius: 2px;
 }
 
-.indicateurs > div {
+.indicators > div {
     padding: 15px 18px;
-    border-left: 1px solid var(--trait);
+    border-left: 1px solid var(--line);
 }
 
-.indicateurs > div:first-child {
+.indicators > div:first-child {
     border-left: 0;
 }
 
-.indicateurs dt {
+.indicators dt {
     margin: 0 0 6px;
     font-size: 12.5px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
 }
 
-.indicateurs dd {
+.indicators dd {
     margin: 0;
     font-size: 27px;
     font-weight: 500;
@@ -75,150 +75,150 @@
     letter-spacing: -0.02em;
 }
 
-.indicateurs dd small {
+.indicators dd small {
     margin-left: 3px;
     font-size: 14px;
-    color: var(--texte-pale);
+    color: var(--text-pale);
 }
 
-/* Répartition par statut */
-.repartition {
+/* Breakdown by status */
+.breakdown {
     display: grid;
     gap: 11px;
 }
 
-.repartition .ligne {
+.breakdown .row {
     display: grid;
     grid-template-columns: 96px 1fr 44px;
     align-items: center;
     gap: 12px;
 }
 
-.repartition .nom {
+.breakdown .name {
     font-size: 13.5px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
 }
 
-.repartition .barre {
+.breakdown .bar {
     height: 12px;
     overflow: hidden;
-    border: 1px solid var(--trait);
+    border: 1px solid var(--line);
     border-radius: 1px;
-    background-color: var(--fond-creux);
+    background-color: var(--background-sunken);
 }
 
-.repartition .valeur {
+.breakdown .value {
     font-size: 15px;
     text-align: right;
 }
 
-.remplissage {
+.fill {
     display: block;
     height: 100%;
-    background-color: var(--bleu);
+    background-color: var(--blue);
 }
 
-.remplissage-info {
-    background-color: var(--bleu);
+.fill-info {
+    background-color: var(--blue);
 }
 
-.remplissage-accent {
-    background-color: var(--rouge);
+.fill-accent {
+    background-color: var(--red);
 }
 
-.remplissage-success {
-    background-color: var(--vert);
+.fill-success {
+    background-color: var(--green);
 }
 
-.remplissage-danger {
-    background-color: var(--ocre);
+.fill-danger {
+    background-color: var(--ochre);
 }
 
-.remplissage-neutral {
-    background-color: var(--trait-fort);
+.fill-neutral {
+    background-color: var(--line-strong);
 }
 
-/* Journal */
-.journal {
+/* Logbook */
+.logbook {
     list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
-.journal li {
+.logbook li {
     display: grid;
     grid-template-columns: 132px minmax(0, 1fr);
     gap: 14px;
     padding: 9px 0;
-    border-bottom: 1px solid var(--trait);
+    border-bottom: 1px solid var(--line);
     font-size: 13.5px;
 }
 
-.journal li:last-child {
+.logbook li:last-child {
     border-bottom: 0;
 }
 
-.journal time {
+.logbook time {
     font-size: 12.5px;
-    color: var(--texte-pale);
+    color: var(--text-pale);
 }
 
-.journal strong {
+.logbook strong {
     font-weight: 600;
 }
 
-.journal .niveau-warn .message {
-    color: var(--ocre);
+.logbook .level-warn .message {
+    color: var(--ochre);
 }
 
-.journal .niveau-danger .message {
-    color: var(--rouge);
+.logbook .level-danger .message {
+    color: var(--red);
 }
 
-.journal-niveaux li {
+.logbook-levels li {
     grid-template-columns: 132px 70px minmax(0, 1fr);
 }
 
-.journal .niveau {
-    font-family: var(--police-mono);
+.logbook .level {
+    font-family: var(--font-mono);
     font-size: 12px;
     font-weight: 600;
-    color: var(--bleu);
+    color: var(--blue);
 }
 
-.journal .niveau-warn .niveau {
-    color: var(--ocre);
+.logbook .level-warn .level {
+    color: var(--ochre);
 }
 
-.journal .niveau-danger .niveau {
-    color: var(--rouge);
+.logbook .level-danger .level {
+    color: var(--red);
 }
 
-.journal .auteur {
+.logbook .author {
     margin-left: 6px;
     font-size: 12.5px;
-    color: var(--texte-pale);
+    color: var(--text-pale);
 }
 
-.ajout-journal {
+.log-form {
     display: flex;
     gap: 10px;
     align-items: center;
     margin-top: 14px;
     padding-top: 14px;
-    border-top: 1px solid var(--trait);
+    border-top: 1px solid var(--line);
 }
 
-.ajout-journal select {
+.log-form select {
     width: auto;
 }
 
-.ajout-journal input {
+.log-form input {
     flex: 1 1 auto;
 }
 
-.ajout-journal select,
-.ajout-journal input,
-.ajout-journal .bouton {
+.log-form select,
+.log-form input,
+.log-form .button {
     height: 38px;
 }

@@ -1,4 +1,4 @@
-"""Jeu de données de démonstration inséré au premier démarrage."""
+"""Demo data inserted on the first start. The demo content is in French."""
 
 from datetime import date, datetime, timedelta
 
@@ -19,10 +19,10 @@ from .security import hash_password
 
 
 def seed_if_empty() -> None:
-    """Insère le jeu de démonstration si la base est vide.
+    """Insert the demo data if the database is empty.
 
-    Les dates sont calculées à partir du jour de démarrage : la démonstration
-    garde des tirs à venir quel que soit le jour où le site est lancé.
+    Dates are computed from the start day, so the demo always has upcoming
+    launches, whatever day the site is started.
     """
     with Session(engine) as session:
         if session.exec(select(Agency)).first():

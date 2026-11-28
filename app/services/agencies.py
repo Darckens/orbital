@@ -1,4 +1,4 @@
-"""Agences : statistiques par agence, lecture et validation du formulaire."""
+"""Agencies: statistics per agency, form reading and validation."""
 
 import re
 from datetime import date
@@ -13,7 +13,7 @@ agency_code_pattern = re.compile(r"[A-Z0-9-]{2,12}")
 
 
 def agency_statistics(session: Session) -> list[dict]:
-    """Missions et budget par agence, du plus grand portefeuille au plus petit."""
+    """Missions and budget per agency, from the largest portfolio to the smallest."""
     count = func.count(Mission.id)
     budget = func.coalesce(func.sum(Mission.budget_millions), 0)
     rows = session.exec(
@@ -64,7 +64,7 @@ def read_agency_form(
 
 
 def validate_agency(form: dict, session: Session, t) -> tuple[dict, dict]:
-    """Contrôle chaque champ et renvoie (valeurs nettoyées, erreurs par champ)."""
+    """Check every field and return (cleaned values, errors per field)."""
     errors: dict[str, list[str]] = {}
 
     def fail(field: str, message: str) -> None:

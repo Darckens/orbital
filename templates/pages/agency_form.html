@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% macro field_errors(field) %}{% for message in errors[field] %}{{ message }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endmacro %}
+
+{% set is_new = agency is none %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <h2>{{ t('agency.new') if is_new else t('agency.editTitle') }}</h2>
+    </div>
+    <div class="header-actions">
+        <a class="button button-light" href="/agencies">{{ t('action.cancel') }}</a>
+    </div>
+</header>
+
+<div class="panel panel-single">
+    <div class="panel-body">
+        <form method="post" action="{{ '/agencies/new' if is_new else '/agencies/' ~ agency.id ~ '/edit' }}">
+
+            {% if errors %}
+            <div class="notice notice-error notice-form">{{ t('form.errors') }}</div>
+            {% endif %}
+
+            <div class="form-grid">
+
+                <div class="field{% if errors.code %} field-invalid{% endif %}">
+                    <label for="code">{{ t('mission.code') }}</label>
+                    <input type="text" id="code" name="code" value="{{ form.code }}" placeholder="ESA" maxlength="12">
+                    {% if errors.code %}
+                    <span class="error-text">{{ field_errors('code') }}</span>
+                    {% else %}
+                    <span class="hint">{{ t('form.codeHint') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="field{% if errors.name %} field-invalid{% endif %}">
+                    <label for="name">{{ t('agency.name') }}</label>
+                    <input type="text" id="name" name="name" value="{{ form.name }}" maxlength="120"
+                           placeholder="{{ t('agency.namePlaceholder') }}">
+                    {% if errors.name %}
+                    <span class="error-text">{{ field_errors('name') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="field{% if errors.country %} field-invalid{% endif %}">
+                    <label for="country">{{ t('agency.country') }}</label>
+                    <input type="text" id="country" name="country" value="{{ form.country }}" maxlength="80">
+                    {% if errors.country %}
+                    <span class="error-text">{{ field_errors('country') }}</span>
+                    {% endif %}
+                </div>
+
+                <div class="field{% if errors.founded_year %} field-invalid{% endif %}">
+                    <label for="founded_year">{{ t('agency.founded') }}</label>
+                    <input type="number" id="founded_year" name="founded_year" min="1900" max="{{ today.year }}"
+                           value="{{ form.founded_year }}">
+                    {% if errors.founded_year %}
+                    <span class="error-text">{{ field_errors('founded_year') }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="button button-red">{{ t('action.save') }}</button>
+                <a class="button button-light" href="/agencies">{{ t('action.cancel') }}</a>
+            </div>
+        </form>
+
+        {% if not is_new and is_admin %}
+        <div class="delete-zone">
+            {% if mission_count %}
+            <p class="hint">{{ t('agency.hasMissions', n=mission_count) }}</p>
+            {% else %}
+            <form method="post" action="/agencies/{{ agency.id }}/delete"
+                  data-confirmation="{{ t('agency.confirmDelete', code=agency.code) }}">
+                <button type="submit" class="button button-light button-small">{{ t('action.delete') }}</button>
+            </form>
+            <p class="hint delete-hint">{{ t('mission.adminOnly') }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

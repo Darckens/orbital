@@ -1,4 +1,4 @@
-"""Schémas de l'API JSON : données acceptées en entrée et renvoyées en sortie."""
+"""JSON API schemas: accepted input and returned output."""
 
 from datetime import date, datetime
 from decimal import Decimal
@@ -34,7 +34,7 @@ class AgencyCreate(BaseModel):
     @classmethod
     def past_year(cls, year: Optional[int]) -> Optional[int]:
         if year is not None and year > date.today().year:
-            raise ValueError("année dans le futur")
+            raise ValueError("year in the future")
         return year
 
 

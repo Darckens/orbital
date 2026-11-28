@@ -1,14 +1,14 @@
-<footer class="pied">
+<footer class="footer">
     <div class="credit">
         <span>Orbital - {{ version }}</span>
         <span>&copy; Copyright 2026 - {{ author }}</span>
     </div>
-    <div class="reglages">
+    <div class="settings">
         {% if render_ms is not none %}<span>{{ t('footer.render') }} {{ render_ms }} ms</span>{% endif %}
-        <form class="langue" method="post" action="/langue">
+        <form class="language" method="post" action="/language">
             <input type="hidden" name="back" value="{{ request.url.path }}">
-            <button type="submit" name="lang" value="fr" class="lien-bouton" lang="fr">FR</button> /
-            <button type="submit" name="lang" value="en" class="lien-bouton" lang="en">EN</button>
+            <button type="submit" name="lang" value="fr" class="link-button" lang="fr">FR</button> /
+            <button type="submit" name="lang" value="en" class="link-button" lang="en">EN</button>
         </form>
     </div>
 </footer>

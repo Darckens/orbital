@@ -1,5 +1,5 @@
-/* Page 404 */
-.perdu {
+/* 404 page */
+.lost {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, 380px);
     align-items: center;
@@ -7,48 +7,48 @@
     padding: 40px 44px;
 }
 
-.perdu-image svg {
+.lost-image svg {
     display: block;
     width: 100%;
     height: auto;
 }
 
-.perdu > * {
+.lost > * {
     position: relative;
     z-index: 1;
 }
 
-.perdu-code {
+.lost-code {
     margin: 10px 0 0;
     font-size: 96px;
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--blanc);
+    color: var(--white);
 }
 
-.perdu h2 {
+.lost h2 {
     margin-top: 14px;
     font-size: 28px;
     letter-spacing: .04em;
-    color: var(--blanc);
+    color: var(--white);
 }
 
-.perdu-texte {
+.lost-text {
     max-width: 62ch;
     margin: 16px 0 0;
     font-size: 15px;
     line-height: 1.65;
-    color: var(--sombre-doux);
+    color: var(--dark-soft);
 }
 
-.perdu-detail {
+.lost-detail {
     margin: 12px 0 0;
     font-size: 13px;
-    color: var(--sombre-etiquette);
+    color: var(--dark-label);
 }
 
-.perdu-actions {
+.lost-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -56,23 +56,23 @@
     margin-top: 28px;
 }
 
-.perdu-actions a:not(.bouton) {
-    color: var(--blanc);
-    text-decoration-color: var(--sombre-souligne);
+.lost-actions a:not(.button) {
+    color: var(--white);
+    text-decoration-color: var(--dark-underline);
 }
 
-/* Formulaire de mission */
-.grille-formulaire {
+/* Mission form */
+.form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
 
-.grille-formulaire .sur-deux {
+.form-grid .span-two {
     grid-column: span 2;
 }
 
-.actions-formulaire {
+.form-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -80,84 +80,84 @@
     padding-top: 6px;
 }
 
-.texte-erreur {
-    color: var(--rouge);
+.error-text {
+    color: var(--red);
     font-size: 13px;
 }
 
-.champ-invalide input,
-.champ-invalide select,
-.champ-invalide textarea {
-    border-color: var(--rouge);
-    background-color: var(--rouge-champ);
+.field-invalid input,
+.field-invalid select,
+.field-invalid textarea {
+    border-color: var(--red);
+    background-color: var(--red-field);
 }
 
-.aide {
+.hint {
     font-size: 12.5px;
-    color: var(--texte-pale);
+    color: var(--text-pale);
 }
 
-.aide-suppression {
+.delete-hint {
     margin-top: 8px;
 }
 
-/* Fiche de mission */
-.fiche {
+/* Mission sheet */
+.sheet {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px 28px;
     margin: 0;
 }
 
-.fiche dt {
+.sheet dt {
     font-size: 12.5px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
     margin-bottom: 3px;
 }
 
-.fiche dd {
+.sheet dd {
     margin: 0;
     font-size: 15px;
 }
 
-.fiche dd.grand {
+.sheet dd.large {
     font-size: 19px;
 }
 
-.fiche-audit {
+.sheet-audit {
     margin-top: 24px;
     grid-template-columns: 1fr;
 }
 
-.texte {
+.text {
     max-width: 68ch;
-    color: var(--texte-doux);
+    color: var(--text-soft);
     line-height: 1.7;
 }
 
-.texte-mission {
+.mission-text {
     margin-top: 22px;
 }
 
-.rangee-actions {
+.actions-row {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
     align-items: center;
 }
 
-.rangee-actions form {
+.actions-row form {
     display: inline;
 }
 
-.zone-suppression {
+.delete-zone {
     margin-top: 22px;
     padding-top: 16px;
-    border-top: 1px solid var(--trait);
+    border-top: 1px solid var(--line);
 }
 
-/* Connexion */
-.connexion {
+/* Sign-in */
+.login {
     min-height: 100vh;
     display: grid;
     grid-template-rows: 1fr auto;
@@ -165,81 +165,81 @@
     padding: 40px 20px 24px;
 }
 
-.connexion > .pied {
+.login > .footer {
     width: 100%;
     max-width: 900px;
 }
 
-.carte-connexion {
+.login-card {
     width: 100%;
     max-width: 396px;
-    background-color: var(--blanc);
-    border: 1px solid var(--trait);
+    background-color: var(--white);
+    border: 1px solid var(--line);
     border-radius: 2px;
     padding: 30px;
 }
 
-.marque-connexion {
-    font-family: var(--police-titre);
+.login-brand {
+    font-family: var(--font-title);
     font-size: 25px;
     font-weight: 600;
     letter-spacing: .14em;
     margin: 0 0 4px;
 }
 
-.sous-titre-connexion {
+.login-subtitle {
     margin-top: 0;
 }
 
-.formulaire-connexion {
+.login-form {
     margin-top: 20px;
 }
 
-.empile > * + * {
+.stacked > * + * {
     margin-top: 14px;
 }
 
-.comptes-demo {
+.demo-accounts {
     margin-top: 22px;
     padding-top: 16px;
-    border-top: 1px solid var(--trait);
+    border-top: 1px solid var(--line);
     font-size: 13px;
-    color: var(--texte-doux);
+    color: var(--text-soft);
 }
 
-.comptes-demo table {
+.demo-accounts table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 8px;
     font-size: 12.5px;
 }
 
-.comptes-demo td {
+.demo-accounts td {
     padding: 3px 0;
 }
 
-.comptes-demo td:last-child {
+.demo-accounts td:last-child {
     text-align: right;
-    color: var(--texte-pale);
+    color: var(--text-pale);
 }
 
-.retour-connexion {
+.login-back {
     margin-top: 20px;
     margin-bottom: 0;
 }
 
-/* Textes longs */
-.entete > div {
+/* Long texts */
+.page-header > div {
     min-width: 0;
 }
 
-.entete h2,
-.entete p,
-.nom-mission,
-.texte,
-.journal .message,
-.tableau td a,
-.tableau td .lien-bouton,
-.tableau td span:not(.code) {
+.page-header h2,
+.page-header p,
+.mission-name,
+.text,
+.logbook .message,
+.table td a,
+.table td .link-button,
+.table td span:not(.code) {
     overflow-wrap: anywhere;
 }

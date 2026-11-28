@@ -1,4 +1,4 @@
-"""API JSON (documentation automatique sur /docs)."""
+"""JSON API (automatic documentation at /docs)."""
 
 from fastapi import APIRouter
 

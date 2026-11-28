@@ -1,6 +1,6 @@
-"""Traductions FR/EN : choix de la langue, fonction de traduction et libellés des énumérations.
+"""FR/EN translations: language choice, translation function and enum labels.
 
-Les textes sont rangés dans locales/fr.json et locales/en.json.
+The texts live in locales/fr.json and locales/en.json.
 """
 
 import json
@@ -25,13 +25,13 @@ messages = {
     for lang in ("fr", "en")
 }
 
-# En français, les libellés des statuts et destinations viennent directement des énumérations.
+# In French, status and destination labels come straight from the enums.
 messages["fr"].update({f"MissionStatus.{status.value}": text for status, text in status_labels.items()})
 messages["fr"].update({f"Destination.{place.value}": text for place, text in destination_labels.items()})
 
 
 def current_lang(request: Request) -> str:
-    """?lang=en sur n'importe quelle adresse change la langue, gardée ensuite en session."""
+    """?lang=en on any address changes the language, which is then kept in the session."""
     session = request.scope.get("session")
     if session is None:
         return "fr"
@@ -42,7 +42,7 @@ def current_lang(request: Request) -> str:
 
 
 def translator(request: Request):
-    """Renvoie la fonction de traduction de la langue courante."""
+    """Return the translation function for the current language."""
     lang = current_lang(request)
 
     def t(key: str, **values) -> str:
@@ -53,5 +53,5 @@ def translator(request: Request):
 
 
 def label(t, value: Enum) -> str:
-    """Libellé traduit d'un statut, d'une destination ou d'un rôle."""
+    """Translated label of a status, a destination or a role."""
     return t(f"{type(value).__name__}.{value.value}")

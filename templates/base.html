@@ -17,31 +17,31 @@
     <script src="/static/js/app.js"></script>
 </head>
 <body>
-    <div class="conteneur">
-        <aside class="colonne-gauche">
-            <div class="titre">
+    <div class="container">
+        <aside class="sidebar">
+            <div class="title">
                 <h1><a href="/">ORBITAL</a></h1>
                 <p>{{ t('app.tagline') }}</p>
-                <button type="button" class="bouton-menu" aria-controls="menu" aria-expanded="false" aria-label="{{ t('nav.menu') }}">
-                    <span class="icone-menu"></span>
+                <button type="button" class="menu-button" aria-controls="menu" aria-expanded="false" aria-label="{{ t('nav.menu') }}">
+                    <span class="menu-icon"></span>
                 </button>
             </div>
 
             <div class="menu" id="menu">
                 <div class="top">
                     <hr>
-                    <div class="sommaire">
+                    <div class="summary">
                         <ul>
-                            <li><a href="/"{% if active_nav == 'dashboard' %} class="actif"{% endif %}>{{ t('nav.dashboard') }}</a></li>
-                            <li><a href="/missions"{% if active_nav == 'missions' %} class="actif"{% endif %}>{{ t('nav.missions') }}</a></li>
-                            <li><a href="/agences"{% if active_nav == 'agencies' %} class="actif"{% endif %}>{{ t('nav.agencies') }}</a></li>
+                            <li><a href="/"{% if active_nav == 'dashboard' %} class="active"{% endif %}>{{ t('nav.dashboard') }}</a></li>
+                            <li><a href="/missions"{% if active_nav == 'missions' %} class="active"{% endif %}>{{ t('nav.missions') }}</a></li>
+                            <li><a href="/agencies"{% if active_nav == 'agencies' %} class="active"{% endif %}>{{ t('nav.agencies') }}</a></li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="bot">
                     <hr>
-                    <div class="etat-flotte">
+                    <div class="fleet-status">
                         <dl>
                             <dt>{{ t('rail.callSign') }}</dt>
                             <dd>{{ call_sign }}</dd>
@@ -53,9 +53,9 @@
 
                         {% if user %}
                         <div>
-                            <span class="utilisateur">{{ user.username }}</span><br>
-                            <form action="/deconnexion" method="post">
-                                <button type="submit" class="lien-bouton">{{ t('nav.logout') }}</button>
+                            <span class="user">{{ user.username }}</span><br>
+                            <form action="/logout" method="post">
+                                <button type="submit" class="link-button">{{ t('nav.logout') }}</button>
                             </form>
                         </div>
                         {% else %}
@@ -68,19 +68,19 @@
             </div>
         </aside>
 
-        <main class="colonne-droite">
-            <div class="contenu">
+        <main class="main-column">
+            <div class="content">
                 {% if toast %}
-                <div class="avis">{{ toast }}</div>
+                <div class="notice">{{ toast }}</div>
                 {% endif %}
                 {% if error %}
-                <div class="avis avis-erreur">{{ error }}</div>
+                <div class="notice notice-error">{{ error }}</div>
                 {% endif %}
 
                 {% block content %}{% endblock %}
             </div>
 
-            {% include "pages/pied.html" %}
+            {% include "footer.html" %}
         </main>
     </div>
 </body>

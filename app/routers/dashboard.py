@@ -1,4 +1,4 @@
-"""Tableau de bord : prochain tir, répartition par statut, télémétrie et agences."""
+"""Dashboard: next launch, breakdown by status, telemetry and agencies."""
 
 from datetime import date, timedelta
 from decimal import Decimal
@@ -53,7 +53,7 @@ def dashboard(request: Request, session: Session = Depends(get_session)):
 
     return templates.TemplateResponse(
         request=request,
-        name="index.html",
+        name="pages/dashboard.html",
         context={
             "active_nav": "dashboard",
             "page_title": "nav.dashboard",

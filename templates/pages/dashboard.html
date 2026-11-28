@@ -1,25 +1,25 @@
-{% extends "pages/base.html" %}
+{% extends "base.html" %}
 
 {% block content %}
-<header class="entete">
+<header class="page-header">
     <div>
         <h2>{{ t('nav.dashboard') }}</h2>
         <p>{{ t('dashboard.motto') }}</p>
     </div>
     {% if can_write %}
-    <div class="actions-entete">
-        <a class="bouton bouton-rouge" href="/missions/nouvelle">{{ t('action.new') }}</a>
+    <div class="header-actions">
+        <a class="button button-red" href="/missions/new">{{ t('action.new') }}</a>
     </div>
     {% endif %}
 </header>
 
-<div class="deux-colonnes">
-    <div class="prochain-tir">
-        <p class="etiquette">{{ t('dashboard.nextLaunch') }}</p>
+<div class="two-columns">
+    <div class="next-launch">
+        <p class="label">{{ t('dashboard.nextLaunch') }}</p>
         {% if next_launch %}
         <div>
-            <p class="compte-a-rebours">{{ next_launch.days_to_launch | countdown }}<span class="unite">{{ t('unit.days') }}</span></p>
-            <p class="nom-mission"><a href="/missions/{{ next_launch.id }}">{{ next_launch.name }}</a></p>
+            <p class="countdown">{{ next_launch.days_to_launch | countdown }}<span class="unit">{{ t('unit.days') }}</span></p>
+            <p class="mission-name"><a href="/missions/{{ next_launch.id }}">{{ next_launch.name }}</a></p>
             <p class="details">
                 <span>{{ next_launch.code }}</span> &middot;
                 <span>{{ next_launch.agency.code }}</span> &middot;
@@ -28,24 +28,24 @@
             </p>
         </div>
         {% else %}
-        <p class="vide-tir">{{ t('dashboard.noLaunch') }}</p>
+        <p class="empty-launch">{{ t('dashboard.noLaunch') }}</p>
         {% endif %}
     </div>
 
-    <div class="bloc">
-        <div class="tete-bloc">
+    <div class="panel">
+        <div class="panel-head">
             <h3>{{ t('dashboard.distribution') }}</h3>
             <a href="/missions">{{ t('nav.missions') }}</a>
         </div>
-        <div class="corps-bloc">
-            <div class="repartition">
-                {% for ligne in breakdown %}
-                <div class="ligne">
-                    <span class="nom">{{ label(ligne.status) }}</span>
-                    <span class="barre">
-                        <span class="remplissage remplissage-{{ ligne.status.tone }}" style="width: {{ ligne.share }}%"></span>
+        <div class="panel-body">
+            <div class="breakdown">
+                {% for row in breakdown %}
+                <div class="row">
+                    <span class="name">{{ label(row.status) }}</span>
+                    <span class="bar">
+                        <span class="fill fill-{{ row.status.tone }}" style="width: {{ row.share }}%"></span>
                     </span>
-                    <span class="valeur">{{ ligne.count }}</span>
+                    <span class="value">{{ row.count }}</span>
                 </div>
                 {% endfor %}
             </div>
@@ -53,7 +53,7 @@
     </div>
 </div>
 
-<dl class="indicateurs">
+<dl class="indicators">
     <div>
         <dt>{{ t('dashboard.total') }}</dt>
         <dd>{{ total_missions }}</dd>
@@ -72,21 +72,21 @@
     </div>
 </dl>
 
-<div class="deux-moities">
-    <div class="bloc">
-        <div class="tete-bloc">
+<div class="two-halves">
+    <div class="panel">
+        <div class="panel-head">
             <h3>{{ t('dashboard.upcoming') }}</h3>
-            <span class="discret">{{ t('dashboard.within30', n=imminent) }}</span>
+            <span class="subtle">{{ t('dashboard.within30', n=imminent) }}</span>
         </div>
         {% if upcoming %}
-        <div class="cadre-tableau">
-            <table class="tableau">
+        <div class="table-frame">
+            <table class="table">
                 <thead>
                     <tr>
                         <th>{{ t('mission.code') }}</th>
                         <th>{{ t('mission.name') }}</th>
                         <th>{{ t('mission.launchDate') }}</th>
-                        <th class="nombre">T-</th>
+                        <th class="number">T-</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -95,28 +95,28 @@
                         <td data-label="{{ t('mission.code') }}"><span class="code">{{ mission.code }}</span></td>
                         <td data-label="{{ t('mission.name') }}"><a href="/missions/{{ mission.id }}">{{ mission.name }}</a></td>
                         <td data-label="{{ t('mission.launchDate') }}">{{ mission.launch_date | short_date }}</td>
-                        <td data-label="T-" class="nombre">{{ mission.days_to_launch }}</td>
+                        <td data-label="T-" class="number">{{ mission.days_to_launch }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
         {% else %}
-        <div class="vide">
+        <div class="empty">
             <p>{{ t('dashboard.nothingPlanned') }}</p>
         </div>
         {% endif %}
     </div>
 
-    <div class="bloc">
-        <div class="tete-bloc">
+    <div class="panel">
+        <div class="panel-head">
             <h3>{{ t('dashboard.telemetry') }}</h3>
         </div>
-        <div class="corps-bloc">
+        <div class="panel-body">
             {% if telemetry %}
-            <ul class="journal">
+            <ul class="logbook">
                 {% for entry in telemetry %}
-                <li class="niveau-{{ entry.level.tone }}">
+                <li class="level-{{ entry.level.tone }}">
                     <time>{{ entry.recorded_at | stamp }}</time>
                     <span class="message">
                         <strong>{{ entry.mission.code }}</strong>
@@ -126,7 +126,7 @@
                 {% endfor %}
             </ul>
             {% else %}
-            <div class="vide">
+            <div class="empty">
                 <p>{{ t('dashboard.noTelemetry') }}</p>
             </div>
             {% endif %}
@@ -134,19 +134,19 @@
     </div>
 </div>
 
-<div class="bloc">
-    <div class="tete-bloc">
+<div class="panel">
+    <div class="panel-head">
         <h3>{{ t('dashboard.agencies') }}</h3>
-        <a href="/agences">{{ t('dashboard.details') }}</a>
+        <a href="/agencies">{{ t('dashboard.details') }}</a>
     </div>
-    <div class="cadre-tableau">
-        <table class="tableau">
+    <div class="table-frame">
+        <table class="table">
             <thead>
                 <tr>
                     <th>{{ t('mission.agency') }}</th>
                     <th>{{ t('agency.country') }}</th>
-                    <th class="nombre">{{ t('nav.missions') }}</th>
-                    <th class="nombre">{{ t('mission.budget') }} (M&euro;)</th>
+                    <th class="number">{{ t('nav.missions') }}</th>
+                    <th class="number">{{ t('mission.budget') }} (M&euro;)</th>
                 </tr>
             </thead>
             <tbody>
@@ -156,9 +156,9 @@
                         <span class="code">{{ agency.code }}</span>
                         <span>{{ agency.name }}</span>
                     </td>
-                    <td data-label="{{ t('agency.country') }}" class="discret">{{ agency.country or "" }}</td>
-                    <td data-label="{{ t('nav.missions') }}" class="nombre">{{ agency.mission_count }}</td>
-                    <td data-label="{{ t('mission.budget') }} (M&euro;)" class="nombre">{{ agency.total_budget | money }}</td>
+                    <td data-label="{{ t('agency.country') }}" class="subtle">{{ agency.country or "" }}</td>
+                    <td data-label="{{ t('nav.missions') }}" class="number">{{ agency.mission_count }}</td>
+                    <td data-label="{{ t('mission.budget') }} (M&euro;)" class="number">{{ agency.total_budget | money }}</td>
                 </tr>
                 {% endfor %}
             </tbody>

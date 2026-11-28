@@ -1,4 +1,4 @@
-"""Modèle de données : énumérations métier et tables de la base."""
+"""Data model: business enums and database tables."""
 
 from .enums import (
     Destination,
